@@ -95,77 +95,104 @@ export default function TasksPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold">Vazifalar — Kanban</h2>
-          <p className="text-sm text-muted-foreground">{tasks.length} ta vazifa · {progress}% bajarildi</p>
+          <h2 className="text-xl font-bold text-arch">Vazifalar — Kanban</h2>
+          <p className="text-sm" style={{ color: "#9B978F" }}>{tasks.length} ta vazifa · {progress}% bajarildi</p>
         </div>
-        <Button onClick={() => openCreate()} className="gap-2"><Plus className="h-4 w-4" />Yangi Vazifa</Button>
+        <button onClick={() => openCreate()} className="btn-neo-dark gap-2"><Plus className="h-4 w-4" />Yangi Vazifa</button>
       </div>
 
       {tasks.length > 0 && (
         <div className="space-y-1">
-          <div className="h-2 bg-muted rounded-full overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-blue-500 to-green-500 rounded-full transition-all duration-500" style={{ width:`${progress}%` }} />
+          <div className="h-1.5 progress-neo">
+            <div className="progress-neo-bar" style={{ width:`${progress}%` }} />
           </div>
-          <p className="text-xs text-muted-foreground">{done}/{tasks.length} bajarildi</p>
+          <p style={{ fontSize: "0.72rem", color: "#9B978F" }}>{done}/{tasks.length} bajarildi</p>
         </div>
       )}
 
       {loading ? (
-        <div className="grid grid-cols-3 gap-4">{[1,2,3].map(i => <div key={i} className="h-64 bg-muted animate-pulse rounded-lg" />)}</div>
+        <div className="grid grid-cols-3 gap-4">{[1,2,3].map(i => <div key={i} className="h-64 skeleton-neo" />)}</div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {COLS.map(col => (
             <div key={col.key}
-              className={cn("rounded-xl p-4 min-h-[420px] border-2 transition-all", col.bg, dragOver === col.key ? "border-blue-400" : "border-transparent")}
+              className="kanban-neo"
+              style={{
+                padding: "1rem",
+                minHeight: 420,
+                border: dragOver === col.key ? "2px solid #C8A96E" : "1px solid #E8E4DC",
+                borderTop: "2px solid #C8A96E",
+              }}
               onDragOver={e => { e.preventDefault(); setDragOver(col.key) }}
               onDragLeave={() => setDragOver(null)}
               onDrop={e => onDrop(e, col.key)}
             >
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
-                  <div className={cn("h-2.5 w-2.5 rounded-full", col.dotColor)} />
-                  <span className="font-semibold text-sm">{col.label}</span>
-                  <span className="bg-background border text-xs font-bold px-2 py-0.5 rounded-full">{colTasks(col.key).length}</span>
+                  <div className={cn("h-2 w-2 rounded-full", col.dotColor)} />
+                  <span style={{ fontWeight: 600, fontSize: "0.82rem", color: "#1A1A18" }}>{col.label}</span>
+                  <span style={{
+                    background: "#1A1A18", color: "#fff",
+                    fontSize: "0.65rem", fontWeight: 700, padding: "0.1rem 0.45rem",
+                  }}>{colTasks(col.key).length}</span>
                 </div>
-                <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => openCreate(col.key)}><Plus className="h-4 w-4" /></Button>
+                <button style={{ background: "none", border: "1px solid #E8E4DC", cursor: "pointer", padding: "3px", color: "#9B978F" }}
+                  onClick={() => openCreate(col.key)}
+                  className="hover:border-[#C8A96E] hover:text-[#1A1A18] transition-colors">
+                  <Plus className="h-3.5 w-3.5" />
+                </button>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {colTasks(col.key).map(task => {
                   const pr = TASK_PRIORITIES[task.priority as keyof typeof TASK_PRIORITIES]
                   const overdue = task.deadline && new Date(task.deadline) < new Date() && task.status !== "DONE"
                   return (
                     <div key={task.id} draggable onDragStart={e => onDragStart(e, task.id)}
-                      className="bg-background rounded-lg p-3 shadow-sm border group cursor-grab active:cursor-grabbing hover:shadow-md transition-all">
+                      className="task-neo group cursor-grab active:cursor-grabbing">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-start gap-1.5 flex-1 min-w-0">
-                          <GripVertical className="h-4 w-4 text-muted-foreground mt-0.5 flex-shrink-0 opacity-40 group-hover:opacity-100" />
-                          <p className={cn("text-sm font-medium leading-tight", task.status === "DONE" && "line-through opacity-60")}>{task.title}</p>
+                          <GripVertical className="h-4 w-4 mt-0.5 flex-shrink-0 opacity-30 group-hover:opacity-60" style={{ color: "#9B978F" }} />
+                          <p style={{
+                            fontSize: "0.8rem",
+                            fontWeight: 500,
+                            color: task.status === "DONE" ? "#9B978F" : "#1A1A18",
+                            lineHeight: 1.35,
+                            textDecoration: task.status === "DONE" ? "line-through" : "none",
+                          }}>{task.title}</p>
                         </div>
                         <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
-                          <button onClick={() => openEdit(task)} className="text-muted-foreground hover:text-foreground"><Edit className="h-3.5 w-3.5" /></button>
-                          <button onClick={() => del(task.id)} className="text-muted-foreground hover:text-red-500"><Trash2 className="h-3.5 w-3.5" /></button>
+                          <button onClick={() => openEdit(task)} style={{ background: "none", border: "none", cursor: "pointer", color: "#9B978F" }}
+                            className="hover:text-[#1A1A18] transition-colors"><Edit className="h-3.5 w-3.5" /></button>
+                          <button onClick={() => del(task.id)} style={{ background: "none", border: "none", cursor: "pointer", color: "#9B978F" }}
+                            className="hover:text-red-600 transition-colors"><Trash2 className="h-3.5 w-3.5" /></button>
                         </div>
                       </div>
-                      {task.description && <p className="text-xs text-muted-foreground mt-1 line-clamp-2 ml-5">{task.description}</p>}
-                      <div className="flex items-center gap-2 mt-2.5 ml-5 flex-wrap">
-                        <span className={cn("text-xs px-2 py-0.5 rounded-full font-medium", pr?.color)}>{pr?.label}</span>
-                        {task.deadline && <span className={cn("text-xs", overdue ? "text-red-500 font-medium" : "text-muted-foreground")}>{overdue?"⚠️ ":"📅 "}{formatDate(task.deadline)}</span>}
+                      {task.description && <p style={{ fontSize: "0.72rem", color: "#9B978F", marginTop: "0.25rem", marginLeft: "1.25rem" }} className="line-clamp-2">{task.description}</p>}
+                      <div className="flex items-center gap-2 mt-2 ml-5 flex-wrap">
+                        <span style={{
+                          fontSize: "0.62rem", padding: "0.1rem 0.45rem",
+                          background: "#F5F3EE", border: "1px solid #E8E4DC", color: "#6B6760",
+                        }}>{pr?.label}</span>
+                        {task.deadline && <span style={{ fontSize: "0.7rem", color: overdue ? "#1A1A18" : "#9B978F", fontWeight: overdue ? 500 : 400 }}>{overdue ? "⚠️ " : "📅 "}{formatDate(task.deadline)}</span>}
                       </div>
-                      {task.project && <p className="text-xs text-muted-foreground mt-1.5 ml-5 truncate">📐 {task.project.name}</p>}
+                      {task.project && <p style={{ fontSize: "0.7rem", color: "#9B978F", marginTop: "0.375rem", marginLeft: "1.25rem" }} className="truncate">📐 {task.project.name}</p>}
                       <div className="flex gap-1 mt-2 ml-5 opacity-0 group-hover:opacity-100 transition-opacity">
                         {COLS.filter(c => c.key !== task.status).map(c => (
                           <button key={c.key} onClick={() => changeStatus(task.id, c.key)}
-                            className="text-xs px-2 py-0.5 rounded bg-muted hover:bg-muted/80 transition-colors">→ {c.label}</button>
+                            style={{ fontSize: "0.68rem", padding: "0.15rem 0.5rem", background: "#F5F3EE", border: "1px solid #E8E4DC", cursor: "pointer", color: "#6B6760" }}
+                            className="hover:bg-[#1A1A18] hover:text-white hover:border-[#1A1A18] transition-colors">→ {c.label}</button>
                         ))}
                       </div>
                     </div>
                   )
                 })}
                 {colTasks(col.key).length === 0 && (
-                  <div onClick={() => openCreate(col.key)} className="text-center py-10 text-muted-foreground cursor-pointer hover:bg-background/60 rounded-lg transition-colors">
+                  <div onClick={() => openCreate(col.key)} style={{ textAlign: "center", padding: "2.5rem 0", cursor: "pointer", color: "#9B978F" }}
+                    className="hover:bg-[#FAFAF8] transition-colors rounded">
                     <CheckSquare className="h-8 w-8 mx-auto mb-2 opacity-20" />
-                    <p className="text-xs">Vazifa yo'q</p><p className="text-xs opacity-70">+ Qo'shish</p>
+                    <p style={{ fontSize: "0.75rem" }}>Vazifa yo&apos;q</p>
+                    <p style={{ fontSize: "0.7rem", opacity: 0.7 }}>+ Qo&apos;shish</p>
                   </div>
                 )}
               </div>

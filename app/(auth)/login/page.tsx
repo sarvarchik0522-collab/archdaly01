@@ -5,198 +5,131 @@ import { useRouter } from "next/navigation"
 import { Eye, EyeOff } from "lucide-react"
 
 /* ─────────────────────────────────────────────
-   Architectural Building Elevation SVG
-   8-story office building — white strokes on black
+   Doric Temple Facade SVG
+   4 fluted columns, entablature, pediment, steps
 ───────────────────────────────────────────── */
-function BuildingElevation() {
-  const floors      = 8
-  const floorH      = 50
-  const cols        = 5
-  const winW        = 14
-  const winH        = 22
-  const totalH      = floors * floorH + 80   // + foundation + parapet
-  const totalW      = 340
-  const marginX     = 60
-  const buildingW   = totalW - marginX * 2
-  const colSpacing  = buildingW / (cols - 1)
-
-  // Build window rects
-  const windows: { x: number; y: number }[] = []
-  for (let f = 0; f < floors; f++) {
-    for (let c = 0; c < cols; c++) {
-      windows.push({
-        x: marginX + c * colSpacing - winW / 2,
-        y: 40 + f * floorH + (floorH - winH) / 2,
-      })
-    }
-  }
-
-  // Dimension arrow component
-  const DimArrow = ({ x, y1, y2, label }: { x: number; y1: number; y2: number; label: string }) => (
-    <g>
-      <line x1={x} y1={y1} x2={x} y2={y2} stroke="#444" strokeWidth="0.7"/>
-      {/* arrowheads */}
-      <polygon points={`${x},${y1} ${x - 3},${y1 + 6} ${x + 3},${y1 + 6}`} fill="#555"/>
-      <polygon points={`${x},${y2} ${x - 3},${y2 - 6} ${x + 3},${y2 - 6}`} fill="#555"/>
-      <text x={x - 8} y={(y1 + y2) / 2 + 4} fontSize="7" fill="#555" textAnchor="middle"
-        style={{ fontFamily: "'Helvetica Neue', Arial, sans-serif" }}>
-        {label}
-      </text>
-    </g>
-  )
-
+function TempleFacade() {
   return (
-    <svg
-      width="100%"
-      viewBox={`0 0 ${totalW} ${totalH + 20}`}
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      style={{ maxWidth: 380 }}
-    >
-      {/* Background grid */}
+    <svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: "100%", maxWidth: 520 }}>
+      {/* Background subtle grid */}
       <defs>
-        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="0.5"/>
+        <pattern id="templeGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(44,44,42,0.04)" strokeWidth="0.5"/>
         </pattern>
       </defs>
-      <rect width={totalW} height={totalH + 20} fill="url(#grid)"/>
+      <rect width="600" height="500" fill="url(#templeGrid)"/>
 
-      {/* ── Structural axis lines A B C D E ── */}
-      {Array.from({ length: cols }).map((_, c) => (
-        <g key={c}>
-          <line
-            x1={marginX + c * colSpacing} y1={30}
-            x2={marginX + c * colSpacing} y2={40 + floors * floorH + 12}
-            stroke="rgba(255,255,255,0.07)" strokeWidth="0.6" strokeDasharray="4 4"
-          />
-          <text
-            x={marginX + c * colSpacing}
-            y={24}
-            fontSize="7.5"
-            fill="#555"
-            textAnchor="middle"
-            style={{ fontFamily: "'Helvetica Neue', Arial, sans-serif", letterSpacing: "0.1em" }}
-          >
-            {String.fromCharCode(65 + c)}
-          </text>
-          {/* Section mark circle */}
-          <circle
-            cx={marginX + c * colSpacing}
-            cy={20}
-            r={5}
-            stroke="#444" strokeWidth="0.7" fill="none"
-          />
-        </g>
-      ))}
+      {/* Pediment (triangle) */}
+      <path d="M100 120 L300 20 L500 120" stroke="#1A1A18" strokeWidth="2" fill="none"/>
+      {/* Inner pediment line (raking cornice detail) */}
+      <path d="M108 120 L300 28 L492 120" stroke="#1A1A18" strokeWidth="0.6" fill="none" opacity="0.3"/>
+      {/* Pediment ornament — acroterion */}
+      <path d="M296 20 Q300 14 304 20" stroke="#C8A96E" strokeWidth="1.2" fill="none"/>
+      <circle cx="300" cy="14" r="2" fill="#C8A96E" opacity="0.6"/>
+      {/* Corner acroteria */}
+      <path d="M97 120 Q93 115 99 112" stroke="#C8A96E" strokeWidth="0.8" fill="none" opacity="0.5"/>
+      <path d="M503 120 Q507 115 501 112" stroke="#C8A96E" strokeWidth="0.8" fill="none" opacity="0.5"/>
 
-      {/* ── Floor level lines + labels ── */}
-      {Array.from({ length: floors + 1 }).map((_, f) => (
-        <g key={f}>
-          <line
-            x1={marginX - 18}
-            y1={40 + f * floorH}
-            x2={totalW - marginX + 8}
-            y2={40 + f * floorH}
-            stroke={f === 0 ? "rgba(255,255,255,0.18)" : "rgba(255,255,255,0.06)"}
-            strokeWidth={f === 0 ? 0.8 : 0.5}
-          />
-          {f < floors && (
-            <text
-              x={marginX - 22}
-              y={40 + f * floorH + floorH / 2 + 3}
-              fontSize="7.5"
-              fill="#444"
-              textAnchor="end"
-              style={{ fontFamily: "'Helvetica Neue', Arial, sans-serif" }}
-            >
-              {floors - f}F
-            </text>
-          )}
-        </g>
-      ))}
+      {/* Cornice under pediment */}
+      <line x1="80" y1="120" x2="520" y2="120" stroke="#1A1A18" strokeWidth="2"/>
+      <line x1="85" y1="126" x2="515" y2="126" stroke="#1A1A18" strokeWidth="1"/>
+      <line x1="90" y1="130" x2="510" y2="130" stroke="#C8A96E" strokeWidth="0.8" opacity="0.7"/>
 
-      {/* ── Building outline ── */}
-      <rect
-        x={marginX}
-        y={40}
-        width={buildingW}
-        height={floors * floorH}
-        stroke="#888" strokeWidth="1.2" fill="none"
-      />
-
-      {/* ── Parapet / roofline ── */}
-      <rect
-        x={marginX - 4}
-        y={32}
-        width={buildingW + 8}
-        height={10}
-        stroke="#666" strokeWidth="0.8" fill="none"
-      />
-      <line x1={marginX - 4} y1={37} x2={totalW - marginX + 4} y2={37} stroke="#444" strokeWidth="0.5"/>
-
-      {/* ── Windows ── */}
-      {windows.map((w, i) => (
-        <rect
-          key={i}
-          x={w.x}
-          y={w.y}
-          width={winW}
-          height={winH}
-          stroke="#555" strokeWidth="0.7" fill="rgba(255,255,255,0.02)"
-        />
-      ))}
-
-      {/* ── Entrance arch (center bottom) ── */}
-      <rect
-        x={totalW / 2 - 14}
-        y={40 + (floors - 1) * floorH + 10}
-        width={28}
-        height={floorH - 10}
-        stroke="#888" strokeWidth="0.8" fill="none"
-      />
-      <path
-        d={`M ${totalW / 2 - 14} ${40 + (floors - 1) * floorH + 10} Q ${totalW / 2} ${40 + (floors - 1) * floorH - 4} ${totalW / 2 + 14} ${40 + (floors - 1) * floorH + 10}`}
-        stroke="#aaa" strokeWidth="0.8" fill="none"
-      />
-
-      {/* ── Foundation lines ── */}
-      <line
-        x1={marginX - 12} y1={40 + floors * floorH + 6}
-        x2={totalW - marginX + 12} y2={40 + floors * floorH + 6}
-        stroke="#777" strokeWidth="1.2"
-      />
-      <line
-        x1={marginX - 18} y1={40 + floors * floorH + 14}
-        x2={totalW - marginX + 18} y2={40 + floors * floorH + 14}
-        stroke="#555" strokeWidth="0.8"
-      />
-
-      {/* ── Dimension arrows (right side) ── */}
-      <DimArrow
-        x={totalW - marginX + 22}
-        y1={40}
-        y2={40 + floorH}
-        label="3.2m"
-      />
-      <DimArrow
-        x={totalW - marginX + 38}
-        y1={40}
-        y2={40 + floors * floorH}
-        label="25.6m"
-      />
-
-      {/* ── Section cut symbols (top corners) ── */}
-      {[marginX - 14, totalW - marginX + 14].map((cx, i) => (
+      {/* Frieze band with triglyphs */}
+      <rect x="90" y="130" width="420" height="40" stroke="#1A1A18" strokeWidth="1" fill="none" opacity="0.2"/>
+      {/* Gold frieze line */}
+      <line x1="90" y1="148" x2="510" y2="148" stroke="#C8A96E" strokeWidth="0.5" opacity="0.4"/>
+      {/* Triglyphs */}
+      {[100, 155, 210, 265, 320, 375, 430, 485].map((x, i) => (
         <g key={i}>
-          <circle cx={cx} cy={16} r={6} stroke="#555" strokeWidth="0.7" fill="none"/>
-          <line x1={cx - 8} y1={16} x2={cx + 8} y2={16} stroke="#555" strokeWidth="0.6"/>
-          <text x={cx} y={19} fontSize="6" fill="#777" textAnchor="middle"
-            style={{ fontFamily: "'Helvetica Neue', Arial, sans-serif" }}>
-            {i === 0 ? "S1" : "S2"}
+          <rect x={x} y={130} width={12} height={40} fill="#1A1A18" opacity={0.07}/>
+          <line x1={x + 4}  y1={130} x2={x + 4}  y2={170} stroke="#1A1A18" strokeWidth="0.8" opacity={0.35}/>
+          <line x1={x + 8}  y1={130} x2={x + 8}  y2={170} stroke="#1A1A18" strokeWidth="0.8" opacity={0.35}/>
+          {/* Triglyph caps */}
+          <line x1={x}      y1={130} x2={x + 12} y2={130} stroke="#1A1A18" strokeWidth="1.2" opacity={0.25}/>
+        </g>
+      ))}
+      {/* Metopes (spaces between triglyphs) — subtle dot */}
+      {[127, 182, 237, 292, 347, 402, 457].map((x, i) => (
+        <circle key={i} cx={x + 12} cy={150} r="2" fill="#C8A96E" opacity="0.2"/>
+      ))}
+
+      {/* Architrave (three bands) */}
+      <rect x="90" y="170" width="420" height="6"  stroke="#1A1A18" strokeWidth="0.5" fill="rgba(44,44,42,0.03)"/>
+      <rect x="90" y="176" width="420" height="5"  stroke="#1A1A18" strokeWidth="0.5" fill="rgba(44,44,42,0.05)"/>
+      <rect x="90" y="181" width="420" height="7"  stroke="#1A1A18" strokeWidth="0.8" fill="rgba(44,44,42,0.04)"/>
+
+      {/* 4 Doric columns */}
+      {[140, 230, 350, 440].map((x, i) => (
+        <g key={i}>
+          {/* Abacus */}
+          <rect x={x - 22} y={188} width={44} height={6}  stroke="#1A1A18" strokeWidth="0.8" fill="rgba(44,44,42,0.04)"/>
+          {/* Echinus (curved capital) */}
+          <path d={`M${x - 16} 194 Q${x} 200 ${x + 16} 194`} stroke="#1A1A18" strokeWidth="0.8" fill="none"/>
+          {/* Shaft */}
+          <rect x={x - 14} y={200} width={28} height={204} stroke="#1A1A18" strokeWidth="1" fill="rgba(250,250,248,0.8)"/>
+          {/* Fluting lines (6 lines) */}
+          {[-9, -5, -1, 3, 7, 11].map((dx, j) => (
+            <line key={j} x1={x + dx} y1={200} x2={x + dx} y2={404} stroke="#1A1A18" strokeWidth="0.35" opacity={0.25}/>
+          ))}
+          {/* Entasis (subtle curve at middle — decorative) */}
+          <line x1={x - 14} y1={302} x2={x + 14} y2={302} stroke="#C8A96E" strokeWidth="0.5" opacity={0.3}/>
+          {/* Base torus */}
+          <rect x={x - 16} y={404} width={32} height={5} stroke="#1A1A18" strokeWidth="0.7" fill="rgba(44,44,42,0.04)"/>
+          {/* Plinth */}
+          <rect x={x - 20} y={409} width={40} height={6} stroke="#1A1A18" strokeWidth="1"   fill="rgba(44,44,42,0.04)"/>
+        </g>
+      ))}
+
+      {/* Steps (3 levels — stylobate) */}
+      <rect x="62"  y="415" width="476" height="10" stroke="#1A1A18" strokeWidth="1"   fill="rgba(44,44,42,0.03)"/>
+      <rect x="42"  y="425" width="516" height="10" stroke="#1A1A18" strokeWidth="0.8" fill="rgba(44,44,42,0.03)"/>
+      <rect x="22"  y="435" width="556" height="10" stroke="#1A1A18" strokeWidth="0.8" fill="rgba(44,44,42,0.03)"/>
+
+      {/* Gold rule at bottom of stylobate */}
+      <line x1="22" y1="445" x2="578" y2="445" stroke="#C8A96E" strokeWidth="0.8" opacity="0.5"/>
+
+      {/* Greek key border at bottom */}
+      <path d="M22 460 L22 472 L578 472 L578 460" stroke="#1A1A18" strokeWidth="0.7" opacity={0.2} fill="none"/>
+      {/* Greek key pattern fragments */}
+      {[30, 80, 130, 180, 230, 280, 330, 380, 430, 480, 530].map((x, i) => (
+        <g key={i}>
+          <rect x={x}     y={462} width="6" height="6" stroke="#C8A96E" strokeWidth="0.5" fill="none" opacity="0.35"/>
+          <line x1={x+2}  y1={462} x2={x+2} y2={466} stroke="#C8A96E" strokeWidth="0.4" opacity="0.25"/>
+          <line x1={x+4}  y1={466} x2={x+4} y2={470} stroke="#C8A96E" strokeWidth="0.4" opacity="0.25"/>
+        </g>
+      ))}
+
+      {/* Dimension annotation lines */}
+      <line x1="545" y1="200" x2="545" y2="404" stroke="#1A1A18" strokeWidth="0.5" strokeDasharray="3 3" opacity="0.3"/>
+      <text x="552" y="305" fontSize="9" fill="#9B978F" fontFamily="'Inter', Arial, sans-serif" opacity="0.7">15.2m</text>
+
+      {/* Column axis markers */}
+      {[140, 230, 350, 440].map((x, i) => (
+        <g key={i}>
+          <line x1={x} y1="185" x2={x} y2="188" stroke="#C8A96E" strokeWidth="0.8" opacity="0.5"/>
+          <circle cx={x} cy="182" r="3" stroke="#C8A96E" strokeWidth="0.6" fill="none" opacity="0.4"/>
+          <text x={x} y="180" fontSize="7" fill="#9B978F" textAnchor="middle" fontFamily="'Inter', Arial, sans-serif" opacity="0.6">
+            {String.fromCharCode(65 + i)}
           </text>
         </g>
       ))}
     </svg>
+  )
+}
+
+/* ── Frieze Divider ── */
+function FriezeDivider() {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", margin: "1.5rem 0" }}>
+      <div style={{ flex: 1, height: "1px", background: "linear-gradient(90deg, transparent, #E8E4DC)" }}/>
+      <svg width="40" height="12" viewBox="0 0 40 12" fill="none">
+        <rect x="16" y="2" width="8" height="8" stroke="#C8A96E" strokeWidth="0.8" fill="none" opacity="0.5"/>
+        <line x1="18" y1="2" x2="18" y2="6" stroke="#C8A96E" strokeWidth="0.5" opacity="0.4"/>
+        <line x1="20" y1="6" x2="20" y2="10" stroke="#C8A96E" strokeWidth="0.5" opacity="0.4"/>
+      </svg>
+      <div style={{ flex: 1, height: "1px", background: "linear-gradient(90deg, #E8E4DC, transparent)" }}/>
+    </div>
   )
 }
 
@@ -232,12 +165,16 @@ export default function LoginPage() {
   if (!mounted) return null
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh", fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif" }}>
-
-      {/* ──────────── LEFT PANEL (55%) ──────────── */}
+    <div style={{
+      display: "flex",
+      minHeight: "100vh",
+      fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+      background: "#FAFAF8",
+    }}>
+      {/* ──────────── LEFT PANEL (55%) — Temple ──────────── */}
       <div style={{
         width: "55%",
-        background: "#0a0a0a",
+        background: "#F5F3EE",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -245,75 +182,115 @@ export default function LoginPage() {
         padding: "3rem",
         position: "relative",
         overflow: "hidden",
+        borderRight: "1px solid #E8E4DC",
       }}>
-        {/* Subtle dot grid */}
+        {/* Fine lines background */}
         <div style={{
           position: "absolute", inset: 0,
-          backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
+          backgroundImage: "linear-gradient(rgba(44,44,42,0.04) 1px, transparent 1px)",
+          backgroundSize: "100% 32px",
           pointerEvents: "none",
         }}/>
 
-        {/* Building elevation drawing */}
-        <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: 380 }}>
-          <BuildingElevation />
+        {/* Gold top accent */}
+        <div style={{
+          position: "absolute",
+          top: 0, left: 0, right: 0,
+          height: "3px",
+          background: "linear-gradient(90deg, transparent, #C8A96E 30%, #C8A96E 70%, transparent)",
+        }}/>
+
+        {/* Temple drawing */}
+        <div style={{ position: "relative", zIndex: 1, width: "100%", maxWidth: 520 }}>
+          <TempleFacade />
         </div>
 
         {/* Bottom label */}
         <div style={{ position: "absolute", bottom: "2.5rem", left: 0, right: 0, textAlign: "center", zIndex: 1 }}>
           <p style={{
-            fontSize: "clamp(1.1rem, 2.5vw, 1.8rem)",
-            fontWeight: 700,
-            letterSpacing: "0.18em",
-            color: "#ffffff",
+            fontSize: "clamp(1rem, 2.2vw, 1.6rem)",
+            fontWeight: 600,
+            letterSpacing: "0.14em",
+            color: "#1A1A18",
             textTransform: "uppercase",
-            fontFamily: "'Helvetica Neue', Arial, sans-serif",
+            fontFamily: "'Playfair Display', Georgia, serif",
+            fontStyle: "italic",
           }}>
             ARXITEKTOR KUNDALIGI
           </p>
-          <p style={{ fontSize: "0.65rem", letterSpacing: "0.2em", color: "#333", marginTop: "0.35rem", textTransform: "uppercase" }}>
-            Professional boshqaruv platformasi
-          </p>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "0.75rem", marginTop: "0.5rem" }}>
+            <div style={{ width: 32, height: "1px", background: "#C8A96E", opacity: 0.6 }}/>
+            <p style={{ fontSize: "0.65rem", letterSpacing: "0.2em", color: "#9B978F", textTransform: "uppercase" }}>
+              Professional Me&apos;moriy Platforma
+            </p>
+            <div style={{ width: 32, height: "1px", background: "#C8A96E", opacity: 0.6 }}/>
+          </div>
         </div>
       </div>
 
-      {/* ──────────── RIGHT PANEL (45%) ──────────── */}
+      {/* ──────────── RIGHT PANEL (45%) — Login form ──────────── */}
       <div style={{
         width: "45%",
-        background: "#111111",
+        background: "#FFFFFF",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
         padding: "3rem 2.5rem",
-        borderLeft: "1px solid #1a1a1a",
       }}>
         <div style={{ width: "100%", maxWidth: 380 }}>
 
           {/* Header */}
-          <div style={{ marginBottom: "2.5rem" }}>
-            <p style={{ fontSize: "0.6rem", letterSpacing: "0.25em", color: "#444", textTransform: "uppercase", marginBottom: "0.5rem" }}>
+          <div style={{ marginBottom: "2rem" }}>
+            {/* Mini column marks */}
+            <div style={{ display: "flex", gap: "4px", marginBottom: "1rem" }}>
+              {[0,1,2].map(i => (
+                <div key={i} style={{
+                  width: 3, height: 24,
+                  background: i === 1 ? "#C8A96E" : "#E8E4DC",
+                  borderRadius: "1px",
+                }}/>
+              ))}
+            </div>
+            <p style={{ fontSize: "0.62rem", letterSpacing: "0.22em", color: "#9B978F", textTransform: "uppercase", marginBottom: "0.5rem" }}>
               — KIRISH
             </p>
-            <h1 style={{ fontSize: "1.5rem", fontWeight: 700, color: "#f0f0f0", letterSpacing: "0.02em", margin: 0 }}>
+            <h1 style={{
+              fontSize: "1.6rem",
+              fontWeight: 600,
+              color: "#1A1A18",
+              letterSpacing: "0.01em",
+              margin: 0,
+              fontFamily: "'Playfair Display', Georgia, serif",
+            }}>
               Tizimga kirish
             </h1>
-            <p style={{ fontSize: "0.8rem", color: "#555", marginTop: "0.5rem" }}>
-              Hisob ma'lumotlaringizni kiriting
+            <p style={{ fontSize: "0.8rem", color: "#6B6760", marginTop: "0.5rem" }}>
+              Hisob ma&apos;lumotlaringizni kiriting
             </p>
           </div>
+
+          {/* Architectural divider */}
+          <FriezeDivider />
 
           {/* Form */}
           <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
 
             {/* Email */}
             <div>
-              <label style={{ display: "block", fontSize: "0.7rem", letterSpacing: "0.1em", color: "#666", textTransform: "uppercase", marginBottom: "0.5rem" }}>
+              <label style={{
+                display: "block",
+                fontSize: "0.68rem",
+                letterSpacing: "0.1em",
+                color: "#6B6760",
+                textTransform: "uppercase",
+                marginBottom: "0.5rem",
+              }}>
                 Email
               </label>
               <input
                 type="email"
-                className="input-arch"
+                className="input-neo"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 placeholder="architect@example.com"
@@ -324,13 +301,20 @@ export default function LoginPage() {
 
             {/* Password */}
             <div>
-              <label style={{ display: "block", fontSize: "0.7rem", letterSpacing: "0.1em", color: "#666", textTransform: "uppercase", marginBottom: "0.5rem" }}>
+              <label style={{
+                display: "block",
+                fontSize: "0.68rem",
+                letterSpacing: "0.1em",
+                color: "#6B6760",
+                textTransform: "uppercase",
+                marginBottom: "0.5rem",
+              }}>
                 Parol
               </label>
               <div style={{ position: "relative" }}>
                 <input
                   type={showPass ? "text" : "password"}
-                  className="input-arch"
+                  className="input-neo"
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   placeholder="••••••••"
@@ -349,7 +333,7 @@ export default function LoginPage() {
                     background: "none",
                     border: "none",
                     cursor: "pointer",
-                    color: "#555",
+                    color: "#9B978F",
                     display: "flex",
                     alignItems: "center",
                     padding: 0,
@@ -360,10 +344,17 @@ export default function LoginPage() {
               </div>
             </div>
 
-            {/* Error */}
+            {/* Error message */}
             {error && (
-              <p style={{ fontSize: "0.75rem", color: "#888", padding: "0.5rem 0.75rem", background: "#1a1a1a", border: "1px solid #333" }}>
-                ✕ {error}
+              <p style={{
+                fontSize: "0.75rem",
+                color: "#1A1A18",
+                padding: "0.625rem 0.75rem",
+                background: "#F5F3EE",
+                border: "1px solid #E8E4DC",
+                borderLeft: "3px solid #C8A96E",
+              }}>
+                {error}
               </p>
             )}
 
@@ -371,12 +362,12 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="btn-primary"
-              style={{ width: "100%", marginTop: "0.5rem", padding: "0.75rem" }}
+              className="btn-neo-dark"
+              style={{ width: "100%", marginTop: "0.5rem", padding: "0.75rem 1.25rem" }}
             >
               {loading ? (
                 <span style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ animation: "rotate-slow 1s linear infinite" }}>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ animation: "spin 1s linear infinite" }}>
                     <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
                   </svg>
                   Kirish...
@@ -387,33 +378,53 @@ export default function LoginPage() {
 
           {/* Demo credentials */}
           <div style={{
-            marginTop: "2rem",
-            padding: "1rem",
-            background: "#0a0a0a",
-            border: "1px solid #222",
-            borderLeft: "2px solid #444",
+            marginTop: "1.75rem",
+            padding: "1rem 1.125rem",
+            background: "#F5F3EE",
+            border: "1px solid #E8E4DC",
+            borderTop: "2px solid #C8A96E",
           }}>
-            <p style={{ fontSize: "0.65rem", letterSpacing: "0.12em", color: "#555", textTransform: "uppercase", marginBottom: "0.625rem" }}>
-              Demo ma'lumotlar
+            <p style={{
+              fontSize: "0.62rem",
+              letterSpacing: "0.12em",
+              color: "#9B978F",
+              textTransform: "uppercase",
+              marginBottom: "0.625rem",
+            }}>
+              Demo ma&apos;lumotlar
             </p>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
-              <p style={{ fontSize: "0.75rem", color: "#666", fontFamily: "'Courier New', monospace" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.2rem" }}>
+              <p style={{ fontSize: "0.75rem", color: "#6B6760", fontFamily: "'Courier New', monospace" }}>
                 architect@demo.com
               </p>
-              <p style={{ fontSize: "0.75rem", color: "#666", fontFamily: "'Courier New', monospace" }}>
+              <p style={{ fontSize: "0.75rem", color: "#6B6760", fontFamily: "'Courier New', monospace" }}>
                 admin123
               </p>
             </div>
           </div>
 
           {/* Footer mark */}
-          <div style={{ marginTop: "3rem", display: "flex", alignItems: "center", gap: "0.5rem", opacity: 0.3 }}>
-            <div style={{ flex: 1, height: "1px", background: "#333" }}/>
-            <span style={{ fontSize: "0.6rem", letterSpacing: "0.15em", color: "#555", textTransform: "uppercase" }}>ARCH</span>
-            <div style={{ flex: 1, height: "1px", background: "#333" }}/>
+          <FriezeDivider />
+          <div style={{ textAlign: "center" }}>
+            <p style={{
+              fontSize: "0.6rem",
+              letterSpacing: "0.18em",
+              color: "#C8A96E",
+              textTransform: "uppercase",
+              opacity: 0.6,
+            }}>
+              ARXITEKTOR KUNDALIGI
+            </p>
           </div>
         </div>
       </div>
+
+      <style>{`
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to   { transform: rotate(360deg); }
+        }
+      `}</style>
     </div>
   )
 }

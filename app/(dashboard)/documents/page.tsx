@@ -71,8 +71,11 @@ export default function DocumentsPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-        <div><h2 className="text-xl font-bold">Hujjatlar Markazi</h2><p className="text-sm text-muted-foreground">{docs.length} ta hujjat</p></div>
-        <Button onClick={() => setOpen(true)} className="gap-2"><Upload className="h-4 w-4" />Hujjat yuklash</Button>
+        <div>
+          <h2 className="text-xl font-bold text-arch">Hujjatlar Markazi</h2>
+          <p className="text-sm" style={{ color: "#9B978F" }}>{docs.length} ta hujjat</p>
+        </div>
+        <button onClick={() => setOpen(true)} className="btn-neo-dark gap-2"><Upload className="h-4 w-4" />Hujjat yuklash</button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
@@ -80,48 +83,74 @@ export default function DocumentsPage() {
         <div className="space-y-1">
           {[["ALL","📂 Barchasi", docs.length] as const, ...Object.entries(DOCUMENT_FOLDERS).map(([k,v]) => [k, `${ICONS[k]} ${v}`, counts[k]||0] as const)].map(([k,label,count]) => (
             <button key={k} onClick={() => setFolder(k as string)}
-              className={cn("w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
-                folder === k ? "bg-primary text-primary-foreground" : "hover:bg-muted")}>
+              style={{
+                width: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: "0.5rem 0.75rem",
+                fontSize: "0.82rem",
+                fontWeight: 500,
+                cursor: "pointer",
+                border: "1px solid",
+                borderColor: folder === k ? "#1A1A18" : "#E8E4DC",
+                background: folder === k ? "#1A1A18" : "transparent",
+                color: folder === k ? "#fff" : "#6B6760",
+                marginBottom: "2px",
+                transition: "all 0.15s ease",
+              }}
+              className={folder !== k ? "hover:bg-[#F5F3EE] hover:text-[#1A1A18]" : ""}
+            >
               <span>{label as string}</span>
-              <span className={cn("text-xs font-bold px-2 py-0.5 rounded-full", folder === k ? "bg-primary-foreground/20 text-primary-foreground" : "bg-muted text-muted-foreground")}>{count as number}</span>
+              <span style={{
+                fontSize: "0.68rem",
+                fontWeight: 700,
+                padding: "0.1rem 0.4rem",
+                background: folder === k ? "rgba(255,255,255,0.2)" : "#F5F3EE",
+                color: folder === k ? "#fff" : "#9B978F",
+              }}>{count as number}</span>
             </button>
           ))}
         </div>
 
         {/* Grid */}
         <div className="lg:col-span-3 space-y-4">
-          <div className="relative"><Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" /><Input placeholder="Hujjat qidirish..." value={search} onChange={e => setSearch(e.target.value)} className="pl-9" /></div>
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4" style={{ color: "#9B978F" }} />
+            <input placeholder="Hujjat qidirish..." value={search} onChange={e => setSearch(e.target.value)} className="input-neo pl-9" />
+          </div>
           {loading ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">{[1,2,3,4].map(i => <div key={i} className="h-36 bg-muted animate-pulse rounded-lg" />)}</div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">{[1,2,3,4].map(i => <div key={i} className="h-36 skeleton-neo" />)}</div>
           ) : filtered.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-16 text-muted-foreground">
-              <FolderOpen className="h-16 w-16 mb-4 opacity-20" /><p className="text-lg font-medium">Hujjat topilmadi</p>
-              <Button variant="outline" className="mt-4 gap-2" onClick={() => setOpen(true)}><Upload className="h-4 w-4" />Yuklash</Button>
+            <div className="flex flex-col items-center justify-center py-16" style={{ color: "#9B978F" }}>
+              <FolderOpen className="h-16 w-16 mb-4 opacity-20" />
+              <p className="text-lg font-medium" style={{ color: "#6B6760" }}>Hujjat topilmadi</p>
+              <button className="btn-neo-light mt-4 gap-2" onClick={() => setOpen(true)}><Upload className="h-4 w-4" />Yuklash</button>
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {filtered.map(doc => (
-                <Card key={doc.id} className="group hover:shadow-md transition-all">
-                  <CardContent className="pt-3 pb-3">
-                    <div className="flex flex-col items-center text-center mb-2">
-                      {doc.mimeType.startsWith("image/")
-                        ? <a href={doc.path} target="_blank" rel="noopener noreferrer"><img src={doc.path} alt={doc.originalName} className="h-16 w-full object-cover rounded-md mb-2" /></a>
-                        : <div className="h-16 flex items-center justify-center mb-2">{getIcon(doc.mimeType)}</div>
-                      }
+                <div key={doc.id} className="neo-card group" style={{ padding: "0.75rem" }}>
+                  <div className="flex flex-col items-center text-center mb-2">
+                    {doc.mimeType.startsWith("image/")
+                      ? <a href={doc.path} target="_blank" rel="noopener noreferrer"><img src={doc.path} alt={doc.originalName} className="h-16 w-full object-cover mb-2" style={{ border: "1px solid #E8E4DC" }} /></a>
+                      : <div className="h-16 flex items-center justify-center mb-2">{getIcon(doc.mimeType)}</div>
+                    }
+                  </div>
+                  <p style={{ fontSize: "0.75rem", fontWeight: 500, color: "#1A1A18" }} className="truncate" title={doc.originalName}>{doc.originalName}</p>
+                  <p style={{ fontSize: "0.68rem", color: "#9B978F" }}>{formatFileSize(doc.size)} · {formatDate(doc.createdAt)}</p>
+                  <div className="flex items-center justify-between mt-2">
+                    <span style={{ fontSize: "0.65rem", background: "#F5F3EE", border: "1px solid #E8E4DC", padding: "0.1rem 0.35rem", color: "#6B6760" }}>{ICONS[doc.folder]} {DOCUMENT_FOLDERS[doc.folder]}</span>
+                    <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <a href={doc.path} download={doc.originalName} target="_blank" rel="noopener noreferrer">
+                        <button style={{ background: "none", border: "1px solid #E8E4DC", cursor: "pointer", padding: "3px", color: "#9B978F" }}
+                          className="hover:text-[#1A1A18] hover:border-[#C8A96E] transition-colors"><Download className="h-3.5 w-3.5" /></button>
+                      </a>
+                      <button style={{ background: "none", border: "1px solid #E8E4DC", cursor: "pointer", padding: "3px", color: "#9B978F" }}
+                        onClick={() => del(doc.id)} className="hover:text-red-600 hover:border-red-200 transition-colors"><Trash2 className="h-3.5 w-3.5" /></button>
                     </div>
-                    <p className="text-xs font-medium truncate" title={doc.originalName}>{doc.originalName}</p>
-                    <p className="text-xs text-muted-foreground">{formatFileSize(doc.size)} · {formatDate(doc.createdAt)}</p>
-                    <div className="flex items-center justify-between mt-2">
-                      <span className="text-xs bg-muted px-1.5 py-0.5 rounded">{ICONS[doc.folder]} {DOCUMENT_FOLDERS[doc.folder]}</span>
-                      <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <a href={doc.path} download={doc.originalName} target="_blank" rel="noopener noreferrer">
-                          <Button variant="ghost" size="icon" className="h-6 w-6"><Download className="h-3.5 w-3.5" /></Button>
-                        </a>
-                        <Button variant="ghost" size="icon" className="h-6 w-6 text-red-500" onClick={() => del(doc.id)}><Trash2 className="h-3.5 w-3.5" /></Button>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                  </div>
+                </div>
               ))}
             </div>
           )}

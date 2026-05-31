@@ -80,71 +80,94 @@ export default function DiaryPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold">Kundalik</h2>
-          <p className="text-sm text-muted-foreground">{diaries.length} ta yozuv</p>
+          <h2 className="text-xl font-bold text-arch">Kundalik</h2>
+          <p className="text-sm" style={{ color: "#9B978F" }}>{diaries.length} ta yozuv</p>
         </div>
         <div className="flex gap-2">
-          <div className="flex border rounded-lg overflow-hidden text-sm">
-            <button onClick={() => setView("timeline")} className={`px-3 py-1.5 font-medium transition-colors ${view==="timeline" ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>Timeline</button>
-            <button onClick={() => setView("list")}     className={`px-3 py-1.5 font-medium transition-colors ${view==="list"     ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}>Ro'yxat</button>
+          <div style={{ display: "flex", border: "1px solid #E8E4DC", overflow: "hidden", fontSize: "0.82rem" }}>
+            <button onClick={() => setView("timeline")}
+              style={{
+                padding: "0.375rem 0.875rem", fontWeight: 500, cursor: "pointer", border: "none",
+                background: view === "timeline" ? "#1A1A18" : "transparent",
+                color: view === "timeline" ? "#fff" : "#6B6760",
+                transition: "all 0.15s ease",
+              }}>Timeline</button>
+            <button onClick={() => setView("list")}
+              style={{
+                padding: "0.375rem 0.875rem", fontWeight: 500, cursor: "pointer", border: "none",
+                background: view === "list" ? "#1A1A18" : "transparent",
+                color: view === "list" ? "#fff" : "#6B6760",
+                transition: "all 0.15s ease",
+              }}>Ro&apos;yxat</button>
           </div>
-          <Button onClick={openCreate} className="gap-2"><Plus className="h-4 w-4" />Yozuv qo'shish</Button>
+          <button onClick={openCreate} className="btn-neo-dark gap-2"><Plus className="h-4 w-4" />Yozuv qo&apos;shish</button>
         </div>
       </div>
 
       {/* Month nav */}
       <div className="flex items-center gap-3">
-        <Button variant="outline" size="icon" onClick={prevMonth}><ChevronLeft className="h-4 w-4" /></Button>
-        <span className="font-semibold min-w-40 text-center">{monthLabel}</span>
-        <Button variant="outline" size="icon" onClick={nextMonth}><ChevronRight className="h-4 w-4" /></Button>
-        <Button variant="ghost" size="sm" onClick={() => setCurMonth(new Date())}>Bugun</Button>
+        <button className="btn-neo-light" style={{ padding: "0.375rem 0.625rem" }} onClick={prevMonth}><ChevronLeft className="h-4 w-4" /></button>
+        <span style={{ fontWeight: 600, minWidth: 160, textAlign: "center", color: "#1A1A18", fontFamily: "'Playfair Display', Georgia, serif" }}>{monthLabel}</span>
+        <button className="btn-neo-light" style={{ padding: "0.375rem 0.625rem" }} onClick={nextMonth}><ChevronRight className="h-4 w-4" /></button>
+        <button className="btn-neo-light" style={{ fontSize: "0.8rem", padding: "0.375rem 0.75rem" }} onClick={() => setCurMonth(new Date())}>Bugun</button>
       </div>
 
       {loading ? (
-        <div className="space-y-3">{[1,2,3].map(i => <div key={i} className="h-24 bg-muted animate-pulse rounded-lg" />)}</div>
+        <div className="space-y-3">{[1,2,3].map(i => <div key={i} className="h-24 skeleton-neo" />)}</div>
       ) : diaries.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 text-muted-foreground">
+        <div className="flex flex-col items-center justify-center py-20" style={{ color: "#9B978F" }}>
           <BookOpen className="h-16 w-16 mb-4 opacity-20" />
-          <p className="text-lg font-medium">Bu oyda yozuv yo'q</p>
-          <Button onClick={openCreate} variant="outline" className="mt-4 gap-2"><Plus className="h-4 w-4" />Birinchi yozuv</Button>
+          <p className="text-lg font-medium" style={{ color: "#6B6760" }}>Bu oyda yozuv yo&apos;q</p>
+          <button onClick={openCreate} className="btn-neo-light mt-4 gap-2"><Plus className="h-4 w-4" />Birinchi yozuv</button>
         </div>
       ) : view === "timeline" ? (
         <div className="relative">
-          <div className="absolute left-6 top-0 bottom-0 w-px bg-border" />
+          <div className="absolute left-6 top-0 bottom-0 w-px" style={{ background: "#E8E4DC" }} />
           <div className="space-y-5 pl-16">
             {diaries.map(d => (
               <div key={d.id} className="relative">
-                <div className="absolute -left-[42px] h-5 w-5 rounded-full border-2 border-blue-500 bg-background flex items-center justify-center">
-                  <div className="h-2 w-2 rounded-full bg-blue-500" />
+                <div className="absolute -left-[42px] h-5 w-5 flex items-center justify-center"
+                  style={{ background: "#1A1A18", border: "2px solid #C8A96E" }}>
+                  <div className="h-2 w-2" style={{ background: "#C8A96E" }} />
                 </div>
                 <div className="absolute -left-[112px] text-right w-[60px]">
-                  <p className="text-sm font-bold text-muted-foreground leading-none">{new Date(d.date).getDate()}</p>
-                  <p className="text-xs text-muted-foreground">{MONTHS_UZ[new Date(d.date).getMonth()].slice(0,3)}</p>
+                  <p style={{ fontSize: "0.875rem", fontWeight: 700, color: "#6B6760", lineHeight: 1 }}>{new Date(d.date).getDate()}</p>
+                  <p style={{ fontSize: "0.72rem", color: "#9B978F" }}>{MONTHS_UZ[new Date(d.date).getMonth()].slice(0,3)}</p>
                 </div>
-                <Card className="hover:shadow-md transition-shadow group">
-                  <CardContent className="pt-4 pb-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-1">
-                          <Link href={`/diary/${d.id}`}><h3 className="font-semibold hover:text-blue-600 transition-colors">{d.title}</h3></Link>
-                          {d.mood && <span className="text-lg">{MOODS.find(m => m.v === d.mood)?.label}</span>}
+                <div className="neo-card" style={{ padding: "0.875rem 1rem" }}>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-1">
+                        <Link href={`/diary/${d.id}`}>
+                          <h3 style={{ fontWeight: 600, color: "#1A1A18", fontSize: "0.9rem" }}
+                            className="hover:text-[#C8A96E] transition-colors">{d.title}</h3>
+                        </Link>
+                        {d.mood && <span className="text-lg">{MOODS.find(m => m.v === d.mood)?.label}</span>}
+                      </div>
+                      <p style={{ fontSize: "0.7rem", color: "#9B978F", marginBottom: "0.375rem" }}>{formatDate(d.date)}</p>
+                      {d.description && <p style={{ fontSize: "0.82rem", color: "#6B6760" }} className="line-clamp-2">{d.description}</p>}
+                      {d.workDone && <p style={{ fontSize: "0.72rem", color: "#9B978F", marginTop: "0.25rem" }} className="line-clamp-1">✅ {d.workDone}</p>}
+                      {d.projects.length > 0 && (
+                        <div className="flex gap-1 mt-2 flex-wrap">
+                          {d.projects.map(dp => (
+                            <Link key={dp.project.id} href={`/projects/${dp.project.id}`}>
+                              <span style={{
+                                fontSize: "0.65rem", padding: "0.1rem 0.45rem",
+                                background: "#F5F3EE", border: "1px solid #E8E4DC", color: "#6B6760",
+                              }} className="hover:border-[#C8A96E] transition-colors">📐 {dp.project.name}</span>
+                            </Link>
+                          ))}
                         </div>
-                        <p className="text-xs text-muted-foreground mb-2">{formatDate(d.date)}</p>
-                        {d.description && <p className="text-sm text-muted-foreground line-clamp-2">{d.description}</p>}
-                        {d.workDone && <p className="text-xs text-muted-foreground mt-1 line-clamp-1">✅ {d.workDone}</p>}
-                        {d.projects.length > 0 && (
-                          <div className="flex gap-1 mt-2 flex-wrap">
-                            {d.projects.map(dp => <Link key={dp.project.id} href={`/projects/${dp.project.id}`}><Badge variant="outline" className="text-xs hover:bg-muted">📐 {dp.project.name}</Badge></Link>)}
-                          </div>
-                        )}
-                      </div>
-                      <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
-                        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(d)}><Edit className="h-3.5 w-3.5" /></Button>
-                        <Button variant="ghost" size="icon" className="h-8 w-8 text-red-500" onClick={() => del(d.id)}><Trash2 className="h-3.5 w-3.5" /></Button>
-                      </div>
+                      )}
                     </div>
-                  </CardContent>
-                </Card>
+                    <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
+                      <button style={{ background: "none", border: "1px solid #E8E4DC", cursor: "pointer", padding: "4px", color: "#9B978F" }}
+                        onClick={() => openEdit(d)} className="hover:text-[#1A1A18] hover:border-[#C8A96E] transition-colors"><Edit className="h-3.5 w-3.5" /></button>
+                      <button style={{ background: "none", border: "1px solid #E8E4DC", cursor: "pointer", padding: "4px", color: "#9B978F" }}
+                        onClick={() => del(d.id)} className="hover:text-red-600 hover:border-red-200 transition-colors"><Trash2 className="h-3.5 w-3.5" /></button>
+                    </div>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
@@ -152,24 +175,32 @@ export default function DiaryPage() {
       ) : (
         <div className="space-y-2">
           {diaries.map(d => (
-            <Card key={d.id} className="hover:shadow-sm transition-shadow group">
-              <CardContent className="pt-3 pb-3">
-                <div className="flex items-center gap-4">
-                  <div className="text-center bg-blue-50 dark:bg-blue-950/50 rounded-lg px-3 py-2 flex-shrink-0 w-16">
-                    <p className="text-xl font-bold text-blue-700 dark:text-blue-300 leading-none">{new Date(d.date).getDate()}</p>
-                    <p className="text-xs text-blue-600 dark:text-blue-400">{MONTHS_UZ[new Date(d.date).getMonth()].slice(0,3)}</p>
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <Link href={`/diary/${d.id}`}><h3 className="font-semibold hover:text-blue-600 transition-colors truncate">{d.title}</h3></Link>
-                    {d.description && <p className="text-sm text-muted-foreground line-clamp-1">{d.description}</p>}
-                  </div>
-                  <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
-                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(d)}><Edit className="h-3.5 w-3.5" /></Button>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 text-red-500" onClick={() => del(d.id)}><Trash2 className="h-3.5 w-3.5" /></Button>
-                  </div>
+            <div key={d.id} className="neo-card group" style={{ padding: "0.75rem 1rem" }}>
+              <div className="flex items-center gap-4">
+                <div style={{
+                  textAlign: "center",
+                  background: "#1A1A18",
+                  padding: "0.5rem 0.75rem",
+                  flexShrink: 0, width: 64,
+                }}>
+                  <p style={{ fontSize: "1.25rem", fontWeight: 700, color: "#fff", lineHeight: 1, fontFamily: "'Playfair Display', Georgia, serif" }}>{new Date(d.date).getDate()}</p>
+                  <p style={{ fontSize: "0.65rem", color: "#C8A96E" }}>{MONTHS_UZ[new Date(d.date).getMonth()].slice(0,3)}</p>
                 </div>
-              </CardContent>
-            </Card>
+                <div className="flex-1 min-w-0">
+                  <Link href={`/diary/${d.id}`}>
+                    <h3 style={{ fontWeight: 600, color: "#1A1A18", fontSize: "0.9rem" }}
+                      className="hover:text-[#C8A96E] transition-colors truncate">{d.title}</h3>
+                  </Link>
+                  {d.description && <p style={{ fontSize: "0.8rem", color: "#6B6760" }} className="line-clamp-1">{d.description}</p>}
+                </div>
+                <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
+                  <button style={{ background: "none", border: "1px solid #E8E4DC", cursor: "pointer", padding: "4px", color: "#9B978F" }}
+                    onClick={() => openEdit(d)} className="hover:text-[#1A1A18] transition-colors"><Edit className="h-3.5 w-3.5" /></button>
+                  <button style={{ background: "none", border: "1px solid #E8E4DC", cursor: "pointer", padding: "4px", color: "#9B978F" }}
+                    onClick={() => del(d.id)} className="hover:text-red-600 transition-colors"><Trash2 className="h-3.5 w-3.5" /></button>
+                </div>
+              </div>
+            </div>
           ))}
         </div>
       )}

@@ -1,46 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────
-   COLOR TOKENS — MONOCHROME ONLY
-   Bauhaus · Swiss International · Mies van der Rohe
+   COLOR TOKENS — NEOCLASSICAL WHITE DOMINANT
+   White · Cream · Warm Gray · Architectural Gold
 ───────────────────────────────────────────── */
 :root {
-  --bg:       #0a0a0a;
-  --bg2:      #111111;
-  --bg3:      #1a1a1a;
-  --surface:  #1f1f1f;
-  --surface2: #252525;
-  --border:   #2a2a2a;
-  --border2:  #333333;
-  --text:     #f0f0f0;
-  --text2:    #aaaaaa;
-  --text3:    #666666;
-  --accent:   #ffffff;
-  --dim:      #444444;
+  --bg-main:   #FAFAF8;
+  --bg-page:   #F5F3EE;
+  --bg-card:   #FFFFFF;
+  --border:    #E8E4DC;
+  --border2:   #D4CFC5;
+  --text:      #1A1A18;
+  --text2:     #6B6760;
+  --text3:     #9B978F;
+  --accent:    #2C2C2A;
+  --gold-line: #C8A96E;
+  --cream:     #F0EDE6;
 
-  /* Shadcn CSS variable mapping — monochrome */
-  --background:          0 0% 4%;
-  --foreground:          0 0% 94%;
-  --card:                0 0% 8%;
-  --card-foreground:     0 0% 94%;
-  --popover:             0 0% 8%;
-  --popover-foreground:  0 0% 94%;
-  --primary:             0 0% 100%;
-  --primary-foreground:  0 0% 0%;
-  --secondary:           0 0% 12%;
-  --secondary-foreground:0 0% 94%;
-  --muted:               0 0% 12%;
-  --muted-foreground:    0 0% 45%;
-  --accent:              0 0% 15%;
-  --accent-foreground:   0 0% 94%;
-  --destructive:         0 0% 30%;
-  --destructive-foreground: 0 0% 94%;
-  --border:              0 0% 16%;
-  --input:               0 0% 16%;
-  --ring:                0 0% 60%;
-  --radius:              0.25rem;
+  /* Shadcn CSS variable mapping — light neoclassical */
+  --background:           40 20% 98%;
+  --foreground:           40 5% 10%;
+  --card:                 0 0% 100%;
+  --card-foreground:      40 5% 10%;
+  --popover:              0 0% 100%;
+  --popover-foreground:   40 5% 10%;
+  --primary:              40 5% 10%;
+  --primary-foreground:   0 0% 100%;
+  --secondary:            36 15% 93%;
+  --secondary-foreground: 40 5% 10%;
+  --muted:                36 15% 93%;
+  --muted-foreground:     40 5% 42%;
+  --accent:               36 15% 93%;
+  --accent-foreground:    40 5% 10%;
+  --destructive:          0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --border:               36 15% 88%;
+  --input:                36 15% 88%;
+  --ring:                 40 5% 30%;
+  --radius:               0.25rem;
 }
 
 /* ─────────────────────────────────────────────
@@ -62,21 +63,25 @@
   0%   { background-position: -200% center; }
   100% { background-position:  200% center; }
 }
-@keyframes rotate-slow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-@keyframes draw-line {
-  from { stroke-dashoffset: 1000; }
-  to   { stroke-dashoffset: 0; }
-}
 @keyframes card-in {
   from { opacity: 0; transform: translateY(16px) scale(0.98); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
+@keyframes scroll-reveal {
+  from { opacity: 0; transform: perspective(800px) rotateX(8deg) translateY(40px); }
+  to   { opacity: 1; transform: perspective(800px) rotateX(0deg) translateY(0); }
+}
+@keyframes draw-path {
+  from { stroke-dashoffset: 1000; }
+  to   { stroke-dashoffset: 0; }
+}
 @keyframes skeleton-wave {
   0%   { background-position: -400px 0; }
   100% { background-position:  400px 0; }
+}
+@keyframes gold-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
 }
 
 /* ─────────────────────────────────────────────
@@ -85,7 +90,7 @@
 @layer base {
   * { @apply border-border; box-sizing: border-box; }
   body {
-    background-color: var(--bg);
+    background-color: var(--bg-main);
     color: var(--text);
     font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
     font-feature-settings: "kern" 1, "liga" 1;
@@ -98,186 +103,306 @@
    SCROLLBAR
 ───────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 4px; height: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: #555; }
+::-webkit-scrollbar-track { background: var(--bg-page); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
 
 /* ─────────────────────────────────────────────
-   COMPONENT CLASSES
+   NEOCLASSICAL COMPONENT CLASSES
 ───────────────────────────────────────────── */
 
-/* Architecture card */
-.arch-card {
-  background: var(--surface);
+/* Neo card — main card component */
+.neo-card {
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 2px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  animation: card-in 0.3s ease both;
+  border-top: 2px solid var(--gold-line);
+  border-radius: 1px;
+  transition: border-color 0.2s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  animation: card-in 0.35s ease both;
+  transform-style: preserve-3d;
 }
-.arch-card:hover,
-.arch-card-hover:hover {
-  border-color: #555555;
-  transform: translateY(-6px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+.neo-card:hover,
+.neo-card-hover:hover {
+  border-color: var(--border2);
+  border-top-color: var(--gold-line);
+  transform: perspective(1000px) rotateX(2deg) rotateY(-1deg) translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+}
+
+/* 3D hover effect for cards */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.card-3d:hover {
+  transform: perspective(1000px) rotateX(3deg) rotateY(-2deg) translateY(-8px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.12), 0 8px 20px rgba(0,0,0,0.06);
 }
 
 /* Stat card */
-.stat-card {
-  background: var(--surface);
+.stat-neo {
+  background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 2px;
+  border-top: 2px solid var(--gold-line);
+  border-radius: 1px;
   padding: 1.25rem 1.5rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transform-style: preserve-3d;
+  transition: border-color 0.2s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
-.stat-card:hover {
-  border-color: #444;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-}
-
-/* Kanban column */
-.kanban-col {
-  background: var(--bg3);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  min-width: 280px;
-  flex-shrink: 0;
+.stat-neo:hover {
+  border-color: var(--border2);
+  transform: perspective(1000px) rotateX(3deg) translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.05);
 }
 
-/* Task card */
-.task-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 3px solid #ffffff;
-  border-radius: 0 2px 2px 0;
-  padding: 0.75rem 1rem;
-  transition: border-color 0.15s ease, background 0.15s ease;
+/* Section with cornice borders */
+.section-neo {
+  position: relative;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
 }
-.task-card:hover {
-  background: var(--surface2);
-  border-left-color: #aaaaaa;
+.section-neo::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-line) 20%, var(--gold-line) 80%, transparent);
+}
+.section-neo::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border2) 20%, var(--border2) 80%, transparent);
 }
 
-/* Primary button */
-.btn-primary {
+/* Dark button */
+.btn-neo-dark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: #ffffff;
-  color: #000000;
-  border: 1px solid #ffffff;
-  border-radius: 2px;
+  background: var(--text);
+  color: #FFFFFF;
+  border: 1px solid var(--text);
+  border-radius: 1px;
   padding: 0.5rem 1.25rem;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 500;
   font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
 }
-.btn-primary:hover {
-  background: #e0e0e0;
-  border-color: #e0e0e0;
+.btn-neo-dark:hover {
+  background: var(--accent);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
 }
-.btn-primary:disabled {
-  background: #444;
-  color: #888;
-  border-color: #444;
+.btn-neo-dark:disabled {
+  background: var(--text3);
+  border-color: var(--text3);
   cursor: not-allowed;
 }
 
-/* Ghost button */
-.btn-ghost {
+/* Light button */
+.btn-neo-light {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   background: transparent;
-  color: var(--text2);
-  border: 1px solid #333;
-  border-radius: 2px;
+  color: var(--text);
+  border: 1px solid var(--border2);
+  border-radius: 1px;
   padding: 0.5rem 1.25rem;
   font-size: 0.875rem;
   font-weight: 500;
   font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
-.btn-ghost:hover {
-  border-color: #666;
-  color: #f0f0f0;
+.btn-neo-light:hover {
+  border-color: var(--text3);
+  background: var(--cream);
 }
 
-/* Dark input */
-.input-arch {
+/* Light input */
+.input-neo {
   width: 100%;
-  background: var(--bg3);
+  background: var(--bg-card);
   color: var(--text);
-  border: 1px solid var(--border2);
-  border-radius: 2px;
+  border: 1px solid var(--border);
+  border-radius: 1px;
   padding: 0.625rem 0.875rem;
   font-size: 0.875rem;
   font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
   outline: none;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.input-arch::placeholder { color: var(--text3); }
-.input-arch:focus {
-  border-color: #666;
-  box-shadow: 0 0 0 1px rgba(255,255,255,0.08);
+.input-neo::placeholder { color: var(--text3); }
+.input-neo:focus {
+  border-color: var(--gold-line);
+  box-shadow: 0 0 0 2px rgba(200,169,110,0.12);
 }
 
-/* Skeleton */
-.skeleton {
+/* Kanban column */
+.kanban-neo {
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--gold-line);
+  border-radius: 1px;
+  min-width: 280px;
+  flex-shrink: 0;
+}
+
+/* Task card */
+.task-neo {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--text);
+  border-radius: 0 1px 1px 0;
+  padding: 0.75rem 1rem;
+  transform-style: preserve-3d;
+  transition: border-color 0.15s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.task-neo:hover {
+  border-left-color: var(--gold-line);
+  transform: perspective(600px) rotateY(-1deg) translateX(2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+/* Project card */
+.project-neo {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--gold-line);
+  border-radius: 1px;
+  transform-style: preserve-3d;
+  transition: all 0.3s ease;
+}
+.project-neo:hover {
+  transform: perspective(1000px) rotateX(2deg) translateY(-4px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+}
+
+/* Skeleton light */
+.skeleton-neo {
   background: linear-gradient(
     90deg,
-    var(--surface) 0%,
-    #2a2a2a 40%,
-    var(--surface) 80%
+    var(--bg-page) 0%,
+    var(--cream) 40%,
+    var(--bg-page) 80%
   );
   background-size: 400px 100%;
   animation: skeleton-wave 1.4s ease infinite;
-  border-radius: 2px;
+  border-radius: 1px;
 }
 
-/* Architectural grid background */
-.bg-arch-grid {
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-/* Blueprint dot grid */
-.bg-blueprint {
-  background-color: var(--bg);
-  background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+/* Subtle dot grid background */
+.bg-neo-dots {
+  background-color: var(--bg-main);
+  background-image: radial-gradient(circle, rgba(44,44,42,0.06) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* Typography utilities */
-.text-dim      { color: var(--text3); }
-.text-arch     { color: var(--text); }
-.text-arch-sub { color: var(--text2); }
-
-/* Border utility */
-.border-arch { border: 1px solid var(--border); }
-
-/* SVG draw animation helper */
-.svg-draw path,
-.svg-draw line,
-.svg-draw rect,
-.svg-draw polyline {
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
-  animation: draw-line 2s ease forwards;
+/* Fine horizontal lines (architectural drafting paper) */
+.bg-neo-lines {
+  background-color: var(--bg-page);
+  background-image: linear-gradient(rgba(44,44,42,0.04) 1px, transparent 1px);
+  background-size: 100% 32px;
 }
 
-/* Floating animation */
-.animate-float      { animation: float 4s ease-in-out infinite; }
-.animate-slide-up   { animation: slide-up 0.4s ease both; }
-.animate-fade-in    { animation: fade-in 0.5s ease both; }
-.animate-rotate-slow{ animation: rotate-slow 20s linear infinite; }
-.animate-card-in    { animation: card-in 0.3s ease both; }
+/* Decorative divider with gold */
+.divider-neo {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-line) 30%, var(--gold-line) 70%, transparent);
+  margin: 1rem 0;
+  position: relative;
+}
+.divider-neo::before,
+.divider-neo::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  width: 6px; height: 6px;
+  background: var(--gold-line);
+  transform: rotate(45deg);
+}
+.divider-neo::before { left: 30%; }
+.divider-neo::after  { right: 30%; }
+
+/* Architectural heading style */
+.text-arch {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+
+/* Active nav item */
+.nav-neo-active {
+  background: var(--text) !important;
+  color: #FFFFFF !important;
+}
+
+/* Dark progress bar */
+.progress-neo {
+  background: var(--border);
+  border-radius: 0;
+  overflow: hidden;
+}
+.progress-neo-bar {
+  background: var(--text);
+  height: 100%;
+  transition: width 0.5s ease;
+}
+
+/* Clean white table */
+.table-neo {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+.table-neo thead tr {
+  background: var(--bg-page);
+  border-bottom: 2px solid var(--gold-line);
+}
+.table-neo thead th {
+  padding: 0.75rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text2);
+  text-align: left;
+}
+.table-neo tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s ease;
+}
+.table-neo tbody tr:hover {
+  background: var(--bg-page);
+}
+.table-neo tbody td {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: var(--text);
+}
+
+/* Animation utilities */
+.animate-float       { animation: float 4s ease-in-out infinite; }
+.animate-slide-up    { animation: slide-up 0.4s ease both; }
+.animate-fade-in     { animation: fade-in 0.5s ease both; }
+.animate-card-in     { animation: card-in 0.35s ease both; }
+.animate-scroll-reveal { animation: scroll-reveal 0.6s ease both; }
+
+/* Legacy class aliases (for pages that haven't been updated) */
+.arch-card { @apply neo-card; }
+.stat-card { @apply stat-neo; }
+.kanban-col { @apply kanban-neo; }
+.task-card { @apply task-neo; }
+.btn-primary { @apply btn-neo-dark; }
+.btn-ghost { @apply btn-neo-light; }
+.input-arch { @apply input-neo; }
+.skeleton { @apply skeleton-neo; }

@@ -16,23 +16,34 @@ const TITLES: Record<string, { title: string; sub: string }> = {
   "/profile":   { title: "Profil",              sub: "Hisob sozlamalari" },
 }
 
-/* ── Small building brand mark SVG ── */
-function BuildingMark() {
+/* ── Mini Pediment SVG ── */
+function PedimentMark() {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <line x1="1"  y1="19" x2="19" y2="19" stroke="#333" strokeWidth="1"/>
-      <rect x="3"  y="11"  width="4" height="8" stroke="#333" strokeWidth="0.8" fill="none"/>
-      <rect x="8"  y="7"   width="4" height="12" stroke="#444" strokeWidth="0.8" fill="none"/>
-      <rect x="13" y="11"  width="4" height="8" stroke="#333" strokeWidth="0.8" fill="none"/>
-      {/* Windows */}
-      <rect x="4"  y="12.5" width="1.2" height="1.5" fill="#444"/>
-      <rect x="6"  y="12.5" width="1.2" height="1.5" fill="#444"/>
-      <rect x="9"  y="9"    width="1.2" height="1.5" fill="#444"/>
-      <rect x="11" y="9"    width="1.2" height="1.5" fill="#444"/>
-      <rect x="9"  y="12"   width="1.2" height="1.5" fill="#444"/>
-      <rect x="11" y="12"   width="1.2" height="1.5" fill="#444"/>
-      <rect x="14" y="12.5" width="1.2" height="1.5" fill="#444"/>
-      <rect x="16" y="12.5" width="1.2" height="1.5" fill="#444"/>
+    <svg width="28" height="22" viewBox="0 0 28 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+      {/* Pediment triangle */}
+      <path d="M4 14 L14 3 L24 14" stroke="#1A1A18" strokeWidth="1.2" fill="none"/>
+      {/* Cornice line */}
+      <line x1="2" y1="14" x2="26" y2="14" stroke="#1A1A18" strokeWidth="1"/>
+      <line x1="3" y1="16" x2="25" y2="16" stroke="#C8A96E" strokeWidth="0.6" opacity="0.7"/>
+      {/* Frieze band */}
+      <rect x="3" y="16" width="22" height="5" stroke="#1A1A18" strokeWidth="0.5" fill="none" opacity="0.4"/>
+      {/* Two mini columns */}
+      <line x1="8"  y1="21" x2="8"  y2="14" stroke="#1A1A18" strokeWidth="0.8"/>
+      <line x1="20" y1="21" x2="20" y2="14" stroke="#1A1A18" strokeWidth="0.8"/>
+      {/* Steps */}
+      <line x1="1"  y1="22" x2="27" y2="22" stroke="#1A1A18" strokeWidth="0.8"/>
+    </svg>
+  )
+}
+
+/* ── Frieze SVG ornament ── */
+function FriezeLine({ width = 120 }: { width?: number }) {
+  return (
+    <svg width={width} height="8" viewBox={`0 0 ${width} 8`} fill="none">
+      <line x1="0" y1="4" x2={width} y2="4" stroke="#C8A96E" strokeWidth="0.7" opacity="0.5"/>
+      {Array.from({ length: Math.floor(width / 20) }).map((_, i) => (
+        <rect key={i} x={i * 20 + 8} y="2" width="4" height="4" fill="#C8A96E" opacity="0.3"/>
+      ))}
     </svg>
   )
 }
@@ -57,16 +68,17 @@ export function Header() {
   const match = Object.entries(TITLES).find(
     ([k]) => pathname === k || pathname.startsWith(k + "/")
   )
-  const { title, sub } = match?.[1] ?? { title: "Arxitektor Kundaligi", sub: "Professional boshqaruv platformasi" }
+  const { title, sub } = match?.[1] ?? { title: "Arxitektor Kundaligi", sub: "Professional platforma" }
 
   return (
     <header
       style={{
         height: 64,
-        background: "rgba(10,10,10,0.95)",
-        backdropFilter: "blur(8px)",
-        WebkitBackdropFilter: "blur(8px)",
-        borderBottom: "1px solid #1f1f1f",
+        background: "rgba(255,255,255,0.97)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        borderBottom: "1px solid #E8E4DC",
+        borderTop: "2px solid #C8A96E",
         position: "sticky",
         top: 0,
         zIndex: 30,
@@ -76,23 +88,23 @@ export function Header() {
         padding: "0 1.5rem",
       }}
     >
-      {/* ── Left: brand mark + title ── */}
+      {/* ── Left: pediment mark + title ── */}
       <div style={{ display: "flex", alignItems: "center", gap: "0.875rem" }}>
-        <BuildingMark />
+        <PedimentMark />
         <div>
           <h1 style={{
-            fontSize: "0.9rem",
+            fontSize: "0.95rem",
             fontWeight: 600,
-            color: "#f0f0f0",
+            color: "#1A1A18",
             letterSpacing: "0.02em",
             margin: 0,
-            fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+            fontFamily: "'Playfair Display', Georgia, serif",
           }}>
             {title}
           </h1>
           <p style={{
-            fontSize: "0.65rem",
-            color: "#555",
+            fontSize: "0.62rem",
+            color: "#9B978F",
             letterSpacing: "0.08em",
             textTransform: "uppercase",
             margin: 0,
@@ -102,31 +114,47 @@ export function Header() {
         </div>
       </div>
 
-      {/* ── Right: actions ── */}
-      <div style={{ display: "flex", alignItems: "center", gap: "0.375rem" }}>
-        {/* Search button */}
+      {/* ── Center: frieze ornament (decorative, hidden on mobile) ── */}
+      {mounted && (
+        <div style={{ display: "flex", alignItems: "center", opacity: 0.7 }}>
+          <FriezeLine width={100} />
+        </div>
+      )}
+
+      {/* ── Right: search action ── */}
+      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
         <Link href="/search">
           <button
-            className="btn-ghost"
-            style={{ padding: "0.375rem 0.625rem", gap: "0.375rem", fontSize: "0.75rem" }}
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "0.375rem",
+              background: "transparent",
+              color: "#6B6760",
+              border: "1px solid #E8E4DC",
+              borderRadius: "1px",
+              padding: "0.375rem 0.75rem",
+              fontSize: "0.75rem",
+              fontWeight: 400,
+              cursor: "pointer",
+              transition: "all 0.15s ease",
+            }}
+            className="hover:border-[#D4CFC5] hover:text-[#1A1A18] hover:bg-[#F5F3EE] transition-colors"
             title="Qidiruv"
           >
-            <Search size={14} />
-            {mounted && <span style={{ display: "none" }}>Search</span>}
+            <Search size={13} />
+            <span style={{ display: mounted ? "inline" : "none" }}>Qidiruv</span>
           </button>
         </Link>
 
-        {/* Compass-rose N mark (decorative element) */}
-        <div style={{ marginLeft: "0.5rem", opacity: 0.3 }}>
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="10" cy="10" r="8.5" stroke="#666" strokeWidth="0.6"/>
-            <line x1="10" y1="2"  x2="10" y2="18" stroke="#666" strokeWidth="0.5"/>
-            <line x1="2"  y1="10" x2="18" y2="10" stroke="#666" strokeWidth="0.5"/>
-            <polygon points="10,2 8.5,6 11.5,6" fill="#fff"/>
-            <text x="9" y="13.5" fontSize="4" fill="#aaa" fontFamily="Arial">S</text>
-            <text x="2.5" y="11" fontSize="4" fill="#666" fontFamily="Arial">W</text>
-            <text x="14.5" y="11" fontSize="4" fill="#666" fontFamily="Arial">E</text>
-            <text x="8.5" y="5.5" fontSize="4.5" fill="#fff" fontFamily="Arial" fontWeight="bold">N</text>
+        {/* Architectural compass rose (decorative) */}
+        <div style={{ opacity: 0.25, marginLeft: "0.25rem" }}>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="8.5" stroke="#1A1A18" strokeWidth="0.6"/>
+            <line x1="10" y1="2"  x2="10" y2="18" stroke="#1A1A18" strokeWidth="0.5"/>
+            <line x1="2"  y1="10" x2="18" y2="10" stroke="#1A1A18" strokeWidth="0.5"/>
+            <polygon points="10,2 8.5,6 11.5,6" fill="#1A1A18"/>
           </svg>
         </div>
       </div>

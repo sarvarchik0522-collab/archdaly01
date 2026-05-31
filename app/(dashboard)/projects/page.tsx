@@ -89,17 +89,17 @@ export default function ProjectsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold">Loyihalar</h2>
-          <p className="text-sm text-muted-foreground">{projects.length} ta loyiha</p>
+          <h2 className="text-xl font-bold text-arch">Loyihalar</h2>
+          <p className="text-sm" style={{ color: "#9B978F" }}>{projects.length} ta loyiha</p>
         </div>
-        <Button onClick={openCreate} className="gap-2"><Plus className="h-4 w-4" />Yangi Loyiha</Button>
+        <button onClick={openCreate} className="btn-neo-dark gap-2"><Plus className="h-4 w-4" />Yangi Loyiha</button>
       </div>
 
       {/* Filters */}
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Qidirish..." value={search} onChange={e => setSearch(e.target.value)} className="pl-9" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4" style={{ color: "#9B978F" }} />
+          <input placeholder="Qidirish..." value={search} onChange={e => setSearch(e.target.value)} className="input-neo pl-9" />
         </div>
         <Select value={filter} onValueChange={setFilter}>
           <SelectTrigger className="w-full sm:w-44">
@@ -129,13 +129,13 @@ export default function ProjectsPage() {
       {/* Grid */}
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          {[1,2,3].map(i => <div key={i} className="h-44 bg-muted animate-pulse rounded-lg" />)}
+          {[1,2,3].map(i => <div key={i} className="h-44 skeleton-neo" />)}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16 text-muted-foreground">
+        <div className="flex flex-col items-center justify-center py-16" style={{ color: "#9B978F" }}>
           <FolderKanban className="h-16 w-16 mb-4 opacity-20" />
-          <p className="text-lg font-medium">Loyiha topilmadi</p>
-          <Button onClick={openCreate} variant="outline" className="mt-4 gap-2"><Plus className="h-4 w-4" />Yaratish</Button>
+          <p className="text-lg font-medium" style={{ color: "#6B6760" }}>Loyiha topilmadi</p>
+          <button onClick={openCreate} className="btn-neo-light mt-4 gap-2"><Plus className="h-4 w-4" />Yaratish</button>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -143,44 +143,46 @@ export default function ProjectsPage() {
             const s = PROJECT_STATUSES[p.status as keyof typeof PROJECT_STATUSES]
             const overdue = p.deadline && new Date(p.deadline) < new Date() && p.status !== "COMPLETED"
             return (
-              <Card key={p.id} className="group hover:shadow-md transition-all">
-                <CardContent className="pt-4 pb-4">
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <Link href={`/projects/${p.id}`} className="flex-1 min-w-0">
-                      <h3 className="font-semibold hover:text-blue-600 transition-colors line-clamp-2 leading-tight">{p.name}</h3>
-                    </Link>
-                    <div className="flex items-center gap-1 flex-shrink-0">
-                      <span className={cn("text-xs px-2 py-0.5 rounded-full font-medium whitespace-nowrap", s?.color)}>{s?.label}</span>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon" className="h-7 w-7 opacity-0 group-hover:opacity-100">
-                            <MoreVertical className="h-3.5 w-3.5" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem onClick={() => openEdit(p)}><Edit className="h-4 w-4 mr-2" />Tahrirlash</DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => del(p.id)} className="text-red-600"><Trash2 className="h-4 w-4 mr-2" />O'chirish</DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
+              <div key={p.id} className="project-neo group" style={{ padding: "1rem" }}>
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <Link href={`/projects/${p.id}`} className="flex-1 min-w-0">
+                    <h3 style={{ fontWeight: 600, color: "#1A1A18", lineHeight: 1.3, fontSize: "0.9rem" }}
+                      className="hover:text-[#C8A96E] transition-colors line-clamp-2 leading-tight">{p.name}</h3>
+                  </Link>
+                  <div className="flex items-center gap-1 flex-shrink-0">
+                    <span style={{
+                      fontSize: "0.62rem", padding: "0.15rem 0.5rem",
+                      background: "#F5F3EE", border: "1px solid #E8E4DC", color: "#6B6760",
+                    }}>{s?.label}</span>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon" className="h-7 w-7 opacity-0 group-hover:opacity-100">
+                          <MoreVertical className="h-3.5 w-3.5" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => openEdit(p)}><Edit className="h-4 w-4 mr-2" />Tahrirlash</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => del(p.id)} className="text-red-600"><Trash2 className="h-4 w-4 mr-2" />O&apos;chirish</DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </div>
-                  <div className="space-y-1 text-sm text-muted-foreground">
-                    {p.client && <p className="flex items-center gap-1.5"><User className="h-3.5 w-3.5 flex-shrink-0" />{p.client.name}</p>}
-                    {p.deadline && (
-                      <p className={cn("flex items-center gap-1.5", overdue && "text-red-500 font-medium")}>
-                        <Calendar className="h-3.5 w-3.5 flex-shrink-0" />{formatDate(p.deadline)}
-                        {overdue && <Badge variant="destructive" className="text-xs py-0 px-1.5">Muddati o'tdi</Badge>}
-                      </p>
-                    )}
-                    {p.budget && <p className="font-medium text-foreground">{formatCurrency(p.budget)}</p>}
-                  </div>
-                  <div className="flex gap-3 mt-3 pt-3 border-t text-xs text-muted-foreground">
-                    <span>📁 {p._count.files}</span>
-                    <span>📝 {p._count.notes}</span>
-                    <span>✅ {p._count.tasks}</span>
-                  </div>
-                </CardContent>
-              </Card>
+                </div>
+                <div className="space-y-1" style={{ fontSize: "0.82rem", color: "#6B6760" }}>
+                  {p.client && <p className="flex items-center gap-1.5"><User className="h-3.5 w-3.5 flex-shrink-0" />{p.client.name}</p>}
+                  {p.deadline && (
+                    <p className={cn("flex items-center gap-1.5", overdue && "font-medium")} style={{ color: overdue ? "#1A1A18" : "#9B978F" }}>
+                      <Calendar className="h-3.5 w-3.5 flex-shrink-0" />{formatDate(p.deadline)}
+                      {overdue && <span style={{ fontSize: "0.62rem", background: "#1A1A18", color: "#fff", padding: "0.1rem 0.4rem" }}>Muddati o&apos;tdi</span>}
+                    </p>
+                  )}
+                  {p.budget && <p style={{ fontWeight: 600, color: "#1A1A18" }}>{formatCurrency(p.budget)}</p>}
+                </div>
+                <div className="flex gap-3 mt-3 pt-3" style={{ borderTop: "1px solid #E8E4DC", fontSize: "0.72rem", color: "#9B978F" }}>
+                  <span>📁 {p._count.files}</span>
+                  <span>📝 {p._count.notes}</span>
+                  <span>✅ {p._count.tasks}</span>
+                </div>
+              </div>
             )
           })}
         </div>

@@ -11,7 +11,7 @@ async function main() {
     where: { email: 'architect@demo.com' },
     update: {},
     create: {
-      name: 'Alisher Karimov',
+      name: 'Sarvarbek Mamatov',
       email: 'architect@demo.com',
       password: await bcrypt.hash('admin123', 12),
       role: 'architect',

@@ -2,11 +2,6 @@
 import { useState, useEffect } from "react"
 import { useSession } from "next-auth/react"
 import { User, Lock, Save, Eye, EyeOff, Building2, Calendar } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
 import { useToast } from "@/hooks/use-toast"
 import { formatDate } from "@/lib/utils"
 
@@ -56,75 +51,96 @@ export default function ProfilePage() {
   return (
     <div className="space-y-6 max-w-2xl">
       {/* Avatar card */}
-      <Card>
-        <CardContent className="pt-5">
-          <div className="flex items-center gap-5">
-            <div className="h-20 w-20 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white font-bold text-2xl flex-shrink-0">
-              {avatarLetters}
-            </div>
-            <div>
-              <h3 className="text-xl font-bold">{profile.name || session?.user?.name}</h3>
-              <p className="text-muted-foreground text-sm">{profile.email || session?.user?.email}</p>
-              <div className="flex items-center gap-3 mt-1.5 text-xs text-muted-foreground">
-                <span className="flex items-center gap-1"><Building2 className="h-3.5 w-3.5" />{profile.role === "architect" ? "Arxitektor" : profile.role}</span>
-                {profile.createdAt && <span className="flex items-center gap-1"><Calendar className="h-3.5 w-3.5" />{formatDate(profile.createdAt)} dan beri</span>}
-              </div>
+      <div className="neo-card" style={{ padding: "1.25rem" }}>
+        <div className="flex items-center gap-5">
+          <div style={{
+            width: 80, height: 80,
+            background: "#1A1A18",
+            display: "flex", alignItems: "center", justifyContent: "center",
+            flexShrink: 0,
+          }}>
+            <span style={{ color: "#FFFFFF", fontWeight: 700, fontSize: "1.5rem", fontFamily: "'Playfair Display', Georgia, serif" }}>{avatarLetters}</span>
+          </div>
+          <div>
+            <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "#1A1A18", fontFamily: "'Playfair Display', Georgia, serif" }}>{profile.name || session?.user?.name}</h3>
+            <p style={{ fontSize: "0.82rem", color: "#6B6760" }}>{profile.email || session?.user?.email}</p>
+            <div className="flex items-center gap-3 mt-1.5" style={{ fontSize: "0.72rem", color: "#9B978F" }}>
+              <span className="flex items-center gap-1"><Building2 className="h-3.5 w-3.5" />{profile.role === "architect" ? "Arxitektor" : profile.role}</span>
+              {profile.createdAt && <span className="flex items-center gap-1"><Calendar className="h-3.5 w-3.5" />{formatDate(profile.createdAt)} dan beri</span>}
             </div>
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
       {/* Profile info */}
-      <Card>
-        <CardHeader className="pb-4">
-          <CardTitle className="text-base flex items-center gap-2"><User className="h-4 w-4" />Shaxsiy Ma'lumotlar</CardTitle>
-          <CardDescription>Ismingiz va email manzilingizni yangilang</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-1.5"><Label>Ism-familiya</Label><Input placeholder="Alisher Karimov" value={profile.name} onChange={e => setProfile(p => ({...p, name:e.target.value}))} /></div>
-          <div className="space-y-1.5"><Label>Email</Label><Input type="email" placeholder="email@example.com" value={profile.email} onChange={e => setProfile(p => ({...p, email:e.target.value}))} /></div>
-          <Button onClick={saveProfile} disabled={pSaving} className="gap-2"><Save className="h-4 w-4" />{pSaving ? "Saqlanmoqda..." : "Saqlash"}</Button>
-        </CardContent>
-      </Card>
+      <div className="neo-card" style={{ padding: "1.25rem" }}>
+        <div style={{ marginBottom: "1rem", paddingBottom: "0.75rem", borderBottom: "1px solid #E8E4DC" }}>
+          <h4 style={{ fontWeight: 600, fontSize: "0.875rem", color: "#1A1A18", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <User className="h-4 w-4" />Shaxsiy Ma&apos;lumotlar
+          </h4>
+          <p style={{ fontSize: "0.78rem", color: "#9B978F", marginTop: "0.25rem" }}>Ismingiz va email manzilingizni yangilang</p>
+        </div>
+        <div className="space-y-4">
+          <div style={{ marginBottom: "0.75rem" }}>
+            <label style={{ display: "block", fontSize: "0.68rem", letterSpacing: "0.1em", color: "#6B6760", textTransform: "uppercase", marginBottom: "0.4rem" }}>Ism-familiya</label>
+            <input placeholder="Alisher Karimov" value={profile.name} onChange={e => setProfile(p => ({...p, name:e.target.value}))} className="input-neo" />
+          </div>
+          <div style={{ marginBottom: "0.75rem" }}>
+            <label style={{ display: "block", fontSize: "0.68rem", letterSpacing: "0.1em", color: "#6B6760", textTransform: "uppercase", marginBottom: "0.4rem" }}>Email</label>
+            <input type="email" placeholder="email@example.com" value={profile.email} onChange={e => setProfile(p => ({...p, email:e.target.value}))} className="input-neo" />
+          </div>
+          <button onClick={saveProfile} disabled={pSaving} className="btn-neo-dark gap-2">
+            <Save className="h-4 w-4" />{pSaving ? "Saqlanmoqda..." : "Saqlash"}
+          </button>
+        </div>
+      </div>
 
       {/* Password */}
-      <Card>
-        <CardHeader className="pb-4">
-          <CardTitle className="text-base flex items-center gap-2"><Lock className="h-4 w-4" />Parolni O'zgartirish</CardTitle>
-          <CardDescription>Xavfsizlik uchun parolni muntazam yangilab turing</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
+      <div className="neo-card" style={{ padding: "1.25rem" }}>
+        <div style={{ marginBottom: "1rem", paddingBottom: "0.75rem", borderBottom: "1px solid #E8E4DC" }}>
+          <h4 style={{ fontWeight: 600, fontSize: "0.875rem", color: "#1A1A18", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <Lock className="h-4 w-4" />Parolni O&apos;zgartirish
+          </h4>
+          <p style={{ fontSize: "0.78rem", color: "#9B978F", marginTop: "0.25rem" }}>Xavfsizlik uchun parolni muntazam yangilab turing</p>
+        </div>
+        <div className="space-y-4">
           {[
-            { key:"c",  label:"Joriy parol",           val:pass.current,  sh:show.c,  onChange:(v:string) => setPass(p=>({...p,current:v})),  toggle:() => setShow(s=>({...s,c:!s.c})) },
-            { key:"n",  label:"Yangi parol",            val:pass.new,     sh:show.n,  onChange:(v:string) => setPass(p=>({...p,new:v})),       toggle:() => setShow(s=>({...s,n:!s.n})) },
+            { key:"c",  label:"Joriy parol",             val:pass.current,  sh:show.c,  onChange:(v:string) => setPass(p=>({...p,current:v})),  toggle:() => setShow(s=>({...s,c:!s.c})) },
+            { key:"n",  label:"Yangi parol",              val:pass.new,     sh:show.n,  onChange:(v:string) => setPass(p=>({...p,new:v})),       toggle:() => setShow(s=>({...s,n:!s.n})) },
             { key:"cf", label:"Yangi parolni tasdiqlang", val:pass.confirm, sh:show.cf, onChange:(v:string) => setPass(p=>({...p,confirm:v})),   toggle:() => setShow(s=>({...s,cf:!s.cf})) },
           ].map(f => (
-            <div key={f.key} className="space-y-1.5">
-              <Label>{f.label}</Label>
-              <div className="relative">
-                <Input type={f.sh ? "text" : "password"} placeholder="••••••••" value={f.val} onChange={e => f.onChange(e.target.value)} className="pr-10" />
-                <button type="button" onClick={f.toggle} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+            <div key={f.key} style={{ marginBottom: "0.75rem" }}>
+              <label style={{ display: "block", fontSize: "0.68rem", letterSpacing: "0.1em", color: "#6B6760", textTransform: "uppercase", marginBottom: "0.4rem" }}>{f.label}</label>
+              <div style={{ position: "relative" }}>
+                <input type={f.sh ? "text" : "password"} placeholder="••••••••" value={f.val} onChange={e => f.onChange(e.target.value)} className="input-neo" style={{ paddingRight: "2.5rem" }} />
+                <button type="button" onClick={f.toggle} style={{ position: "absolute", right: "0.75rem", top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "#9B978F" }}
+                  className="hover:text-[#1A1A18] transition-colors">
                   {f.sh ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
             </div>
           ))}
-          {pass.new && pass.confirm && pass.new !== pass.confirm && <p className="text-xs text-red-500">Parollar mos kelmadi</p>}
-          <Button onClick={savePassword} disabled={wSaving} variant="outline" className="gap-2"><Lock className="h-4 w-4" />{wSaving ? "O'zgartirilmoqda..." : "Parolni o'zgartirish"}</Button>
-        </CardContent>
-      </Card>
+          {pass.new && pass.confirm && pass.new !== pass.confirm && <p style={{ fontSize: "0.75rem", color: "#6B6760" }}>Parollar mos kelmadi</p>}
+          <button onClick={savePassword} disabled={wSaving} className="btn-neo-light gap-2">
+            <Lock className="h-4 w-4" />{wSaving ? "O&apos;zgartirilmoqda..." : "Parolni o&apos;zgartirish"}
+          </button>
+        </div>
+      </div>
 
       {/* App info */}
-      <Card>
-        <CardContent className="pt-4 pb-4">
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 bg-blue-600 rounded-xl flex items-center justify-center"><Building2 className="h-6 w-6 text-white" /></div>
-            <div><p className="font-semibold">Arxitektor Kundaligi</p><p className="text-xs text-muted-foreground">v1.0.0 · Next.js 14 + Prisma + SQLite</p></div>
+      <div className="neo-card" style={{ padding: "1rem 1.25rem" }}>
+        <div className="flex items-center gap-3">
+          <div style={{ width: 40, height: 40, background: "#1A1A18", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <Building2 className="h-5 w-5 text-white" />
           </div>
-          <Separator className="my-3" />
-          <p className="text-xs text-muted-foreground">Professional arxitektorlar uchun to'liq bepul, offline ishlaydigan boshqaruv platformasi. Hech qanday tashqi API yoki pullik servis ishlatilmaydi.</p>
-        </CardContent>
-      </Card>
+          <div>
+            <p style={{ fontWeight: 600, color: "#1A1A18", fontSize: "0.875rem", fontFamily: "'Playfair Display', Georgia, serif" }}>Arxitektor Kundaligi</p>
+            <p style={{ fontSize: "0.72rem", color: "#9B978F" }}>v1.0.0 · Next.js 14 + Prisma + SQLite</p>
+          </div>
+        </div>
+        <div style={{ height: "1px", background: "#E8E4DC", margin: "0.875rem 0" }}/>
+        <p style={{ fontSize: "0.75rem", color: "#9B978F" }}>Professional arxitektorlar uchun to&apos;liq bepul, offline ishlaydigan boshqaruv platformasi. Hech qanday tashqi API yoki pullik servis ishlatilmaydi.</p>
+      </div>
     </div>
   )
 }

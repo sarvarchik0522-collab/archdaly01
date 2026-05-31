@@ -76,72 +76,83 @@ export default function ClientsPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold">Mijozlar (CRM)</h2>
-          <p className="text-sm text-muted-foreground">{clients.length} ta mijoz</p>
+          <h2 className="text-xl font-bold text-arch">Mijozlar (CRM)</h2>
+          <p className="text-sm" style={{ color: "#9B978F" }}>{clients.length} ta mijoz</p>
         </div>
-        <Button onClick={openCreate} className="gap-2"><Plus className="h-4 w-4" />Yangi Mijoz</Button>
+        <button onClick={openCreate} className="btn-neo-dark gap-2"><Plus className="h-4 w-4" />Yangi Mijoz</button>
       </div>
 
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input placeholder="Mijoz, kompaniya, telefon..." value={search} onChange={e => setSearch(e.target.value)} className="pl-9" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4" style={{ color: "#9B978F" }} />
+        <input placeholder="Mijoz, kompaniya, telefon..." value={search} onChange={e => setSearch(e.target.value)} className="input-neo pl-9" />
       </div>
 
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          {[1,2,3].map(i => <div key={i} className="h-44 bg-muted animate-pulse rounded-lg" />)}
+          {[1,2,3].map(i => <div key={i} className="h-44 skeleton-neo" />)}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-16 text-muted-foreground">
+        <div className="flex flex-col items-center justify-center py-16" style={{ color: "#9B978F" }}>
           <Users className="h-16 w-16 mb-4 opacity-20" />
-          <p className="text-lg font-medium">Mijoz topilmadi</p>
-          <Button onClick={openCreate} variant="outline" className="mt-4 gap-2"><Plus className="h-4 w-4" />Yaratish</Button>
+          <p className="text-lg font-medium" style={{ color: "#6B6760" }}>Mijoz topilmadi</p>
+          <button onClick={openCreate} className="btn-neo-light mt-4 gap-2"><Plus className="h-4 w-4" />Yaratish</button>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {filtered.map(c => (
-            <Card key={c.id} className="group hover:shadow-md transition-all">
-              <CardContent className="pt-4 pb-4">
-                <div className="flex items-start gap-3 mb-3">
-                  <div className={cn("h-11 w-11 rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0", getColor(c.name))}>
-                    {initials(c.name)}
+            <div key={c.id} className="neo-card group" style={{ padding: "1rem" }}>
+              <div className="flex items-start gap-3 mb-3">
+                <div style={{
+                  width: 44, height: 44, borderRadius: "50%",
+                  background: "#1A1A18",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  flexShrink: 0,
+                }}>
+                  <span style={{ color: "#fff", fontWeight: 700, fontSize: "0.875rem" }}>{initials(c.name)}</span>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-start justify-between gap-2">
+                    <Link href={`/clients/${c.id}`}>
+                      <h3 style={{ fontWeight: 600, color: "#1A1A18", fontSize: "0.9rem", lineHeight: 1.3 }}
+                        className="hover:text-[#C8A96E] transition-colors leading-tight">{c.name}</h3>
+                    </Link>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon" className="h-7 w-7 opacity-0 group-hover:opacity-100 flex-shrink-0"><MoreVertical className="h-3.5 w-3.5" /></Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => openEdit(c)}><Edit className="h-4 w-4 mr-2" />Tahrirlash</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => del(c.id)} className="text-red-600"><Trash2 className="h-4 w-4 mr-2" />O&apos;chirish</DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between gap-2">
-                      <Link href={`/clients/${c.id}`}>
-                        <h3 className="font-semibold hover:text-blue-600 transition-colors leading-tight">{c.name}</h3>
+                  {c.company && <p style={{ fontSize: "0.8rem", color: "#6B6760" }} className="flex items-center gap-1 mt-0.5"><Building className="h-3.5 w-3.5" />{c.company}</p>}
+                </div>
+              </div>
+              <div className="space-y-1" style={{ fontSize: "0.82rem", color: "#6B6760" }}>
+                {c.phone && <a href={`tel:${c.phone}`} className="flex items-center gap-1.5 hover:text-[#1A1A18]"><Phone className="h-3.5 w-3.5 flex-shrink-0" />{c.phone}</a>}
+                {c.email && <a href={`mailto:${c.email}`} className="flex items-center gap-1.5 hover:text-[#1A1A18] truncate"><Mail className="h-3.5 w-3.5 flex-shrink-0" />{c.email}</a>}
+              </div>
+              {c.projects.length > 0 && (
+                <div className="mt-3 pt-3" style={{ borderTop: "1px solid #E8E4DC" }}>
+                  <p style={{ fontSize: "0.68rem", color: "#9B978F", marginBottom: "0.375rem" }}>{c._count.projects} ta loyiha</p>
+                  <div className="flex flex-wrap gap-1">
+                    {c.projects.slice(0,3).map(p => (
+                      <Link key={p.id} href={`/projects/${p.id}`}>
+                        <span style={{
+                          fontSize: "0.62rem", padding: "0.15rem 0.5rem",
+                          background: "#F5F3EE", border: "1px solid #E8E4DC", color: "#6B6760",
+                          cursor: "pointer",
+                        }} className="hover:border-[#C8A96E] transition-colors">
+                          {p.name.length > 16 ? p.name.slice(0,16)+"…" : p.name}
+                        </span>
                       </Link>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon" className="h-7 w-7 opacity-0 group-hover:opacity-100 flex-shrink-0"><MoreVertical className="h-3.5 w-3.5" /></Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem onClick={() => openEdit(c)}><Edit className="h-4 w-4 mr-2" />Tahrirlash</DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => del(c.id)} className="text-red-600"><Trash2 className="h-4 w-4 mr-2" />O'chirish</DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
-                    {c.company && <p className="text-sm text-muted-foreground flex items-center gap-1 mt-0.5"><Building className="h-3.5 w-3.5" />{c.company}</p>}
+                    ))}
+                    {c.projects.length > 3 && <span style={{ fontSize: "0.72rem", color: "#9B978F" }}>+{c.projects.length-3}</span>}
                   </div>
                 </div>
-                <div className="space-y-1 text-sm text-muted-foreground">
-                  {c.phone && <a href={`tel:${c.phone}`} className="flex items-center gap-1.5 hover:text-foreground"><Phone className="h-3.5 w-3.5 flex-shrink-0" />{c.phone}</a>}
-                  {c.email && <a href={`mailto:${c.email}`} className="flex items-center gap-1.5 hover:text-foreground truncate"><Mail className="h-3.5 w-3.5 flex-shrink-0" />{c.email}</a>}
-                </div>
-                {c.projects.length > 0 && (
-                  <div className="mt-3 pt-3 border-t">
-                    <p className="text-xs text-muted-foreground mb-1.5">{c._count.projects} ta loyiha</p>
-                    <div className="flex flex-wrap gap-1">
-                      {c.projects.slice(0,3).map(p => {
-                        const s = PROJECT_STATUSES[p.status as keyof typeof PROJECT_STATUSES]
-                        return <Link key={p.id} href={`/projects/${p.id}`}><span className={cn("text-xs px-2 py-0.5 rounded-full font-medium cursor-pointer", s?.color)}>{p.name.length > 16 ? p.name.slice(0,16)+"…" : p.name}</span></Link>
-                      })}
-                      {c.projects.length > 3 && <span className="text-xs text-muted-foreground">+{c.projects.length-3}</span>}
-                    </div>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
+              )}
+            </div>
           ))}
         </div>
       )}
