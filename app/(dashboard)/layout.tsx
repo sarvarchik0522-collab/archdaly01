@@ -9,11 +9,32 @@ export default async function DashboardLayout({ children }: { children: React.Re
   if (!session) redirect("/login")
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div
+      className="bg-arch-grid"
+      style={{ display: "flex", minHeight: "100vh", background: "#0a0a0a" }}
+    >
       <Sidebar />
-      <div className="flex-1 ml-64 flex flex-col min-h-screen">
+      <div
+        style={{
+          flex: 1,
+          marginLeft: 240,
+          display: "flex",
+          flexDirection: "column",
+          minHeight: "100vh",
+          transition: "margin-left 0.25s ease",
+        }}
+      >
         <Header />
-        <main className="flex-1 p-6 overflow-auto">{children}</main>
+        <main
+          style={{
+            flex: 1,
+            padding: "1.5rem",
+            overflowAuto: "auto" as any,
+          }}
+          className="overflow-auto"
+        >
+          {children}
+        </main>
       </div>
     </div>
   )
